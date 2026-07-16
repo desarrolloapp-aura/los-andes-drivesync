@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DriveSync - Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@100..1000&amp;family=Product+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#930004",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#005320",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#edeeef",
+                    "secondary-container": "#86f898",
+                    "secondary": "#006e2c",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-surface": "#191c1d",
+                    "primary": "#0058bd",
+                    "on-tertiary-fixed": "#410001",
+                    "on-tertiary-container": "#fffbff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-primary-fixed": "#001a41",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#fefcff",
+                    "on-secondary-container": "#00722f",
+                    "primary-fixed-dim": "#adc6ff",
+                    "background": "#f8f9fa",
+                    "surface-dim": "#d9dadb",
+                    "primary-container": "#2771df",
+                    "on-secondary-fixed": "#002108",
+                    "on-surface-variant": "#424753",
+                    "surface": "#f8f9fa",
+                    "secondary-fixed-dim": "#6ddd81",
+                    "surface-variant": "#e1e3e4",
+                    "on-primary": "#ffffff",
+                    "outline": "#727785",
+                    "tertiary-container": "#d9372b",
+                    "on-primary-fixed-variant": "#004494",
+                    "tertiary-fixed-dim": "#ffb4a9",
+                    "tertiary-fixed": "#ffdad5",
+                    "outline-variant": "#c2c6d5",
+                    "on-background": "#191c1d",
+                    "secondary-fixed": "#89fa9b",
+                    "tertiary": "#b51b15",
+                    "inverse-primary": "#adc6ff",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-bright": "#f8f9fa",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#005ac1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "gutter": "16px",
+                    "md": "16px",
+                    "unit": "4px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "margin-tablet": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Roboto Flex"],
+                    "headline-lg-mobile": ["Product Sans"],
+                    "body-lg": ["Roboto Flex"],
+                    "title-lg": ["Product Sans"],
+                    "headline-lg": ["Product Sans"],
+                    "label-lg": ["Roboto Flex"],
+                    "label-md": ["Roboto Flex"],
+                    "display-lg": ["Product Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                    "display-lg": ["45px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f8f9fa;
+        }
+        .ripple-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .search-highlight {
+            background-color: rgba(0, 88, 189, 0.1);
+            border-bottom: 2px solid #0058bd;
+            color: #0058bd;
+            font-weight: 600;
+        }
+        .filter-chip-active {
+            background-color: rgba(0, 88, 189, 0.12);
+            border-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="bg-surface flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-50 border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl">cloud_sync</span>
+<h1 class="font-title-lg text-title-lg text-primary tracking-tight">DriveSync</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a developer in a modern studio with soft cinematic lighting. The aesthetic is clean and high-end, featuring a neutral color palette with subtle blue accents. The subject has a calm and focused expression, reflecting the productivity-focused persona of the DriveSync user base." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYzbdmperQYO8Eiepcgk6JR7DB7CcaEkhCeQBJVV3Y1tlZRIIJZ8aoVVIG1sdMoMn5ifdjJaWkFbgg8r3WlHXcr5HmszVB77BDpyXIpqKb2n5b0HXY5jdhVxHeJbnY1vJOXRr6hxTlFQ8tUOQK90mJhO4XGlfzeFFpC2wfIy4rsaxRyrOT8dCig1zkSOWcSQE57nyEBa9duku-BbM0ZYLA5QpiyqfYUvSr7aMFb3AdDamkcdsG3PFlmA"/>
+</div>
+</header>
+<!-- Main Content Area (Search Focus) -->
+<main class="pt-20 pb-24 px-margin-mobile md:px-margin-tablet max-w-4xl mx-auto">
+<!-- Google-style Search Bar -->
+<div class="relative group mb-lg">
+<div class="flex items-center bg-surface-container-low h-14 rounded-full px-6 transition-all duration-200 border border-transparent focus-within:border-primary focus-within:bg-surface-container-lowest focus-within:shadow-lg">
+<span class="material-symbols-outlined text-on-surface-variant mr-4">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-body-lg text-on-surface placeholder:text-on-surface-variant" placeholder="Buscar en DriveSync..." type="text" value="proyectos 2024"/>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">mic</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer ml-2 hover:text-primary transition-colors">close</span>
+</div>
+</div>
+<!-- Rapid Filters -->
+<div class="flex gap-sm overflow-x-auto pb-md no-scrollbar">
+<button class="flex items-center px-4 py-1.5 rounded-lg border border-outline-variant text-label-lg font-label-lg text-on-surface-variant whitespace-nowrap hover:bg-surface-container-high transition-colors filter-chip-active text-primary">
+<span class="material-symbols-outlined text-sm mr-2">check</span> Todo
+            </button>
+<button class="flex items-center px-4 py-1.5 rounded-lg border border-outline-variant text-label-lg font-label-lg text-on-surface-variant whitespace-nowrap hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm mr-2">picture_as_pdf</span> PDFs
+            </button>
+<button class="flex items-center px-4 py-1.5 rounded-lg border border-outline-variant text-label-lg font-label-lg text-on-surface-variant whitespace-nowrap hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm mr-2">image</span> Imágenes
+            </button>
+<button class="flex items-center px-4 py-1.5 rounded-lg border border-outline-variant text-label-lg font-label-lg text-on-surface-variant whitespace-nowrap hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm mr-2">description</span> Documentos
+            </button>
+<button class="flex items-center px-4 py-1.5 rounded-lg border border-outline-variant text-label-lg font-label-lg text-on-surface-variant whitespace-nowrap hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm mr-2">video_file</span> Videos
+            </button>
+<button class="flex items-center px-4 py-1.5 rounded-lg border border-outline-variant text-label-lg font-label-lg text-on-surface-variant whitespace-nowrap hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm mr-2">calendar_today</span> Fecha
+            </button>
+</div>
+<!-- Search Results Count -->
+<div class="mt-md mb-sm px-1">
+<p class="text-label-md font-label-md text-on-surface-variant">Cerca de 12 resultados encontrados</p>
+</div>
+<!-- Bento-inspired Results Grid / List -->
+<div class="flex flex-col gap-sm">
+<!-- Result Item 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-start gap-md hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-12 h-12 bg-error-container rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-error-container">picture_as_pdf</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-title-lg text-body-lg text-on-surface group-hover:text-primary transition-colors">Presentación <span class="search-highlight">Proyectos 2024</span> Q1.pdf</h3>
+<span class="text-label-md font-label-md text-on-surface-variant">Hace 2 días</span>
+</div>
+<p class="text-body-md text-on-surface-variant mt-1 line-clamp-2">
+                        Resumen ejecutivo sobre la planificación de los nuevos <span class="search-highlight">proyectos 2024</span> relacionados con la infraestructura de sincronización en la nube...
+                    </p>
+<div class="flex gap-xs mt-sm">
+<span class="text-xs px-2 py-0.5 bg-surface-container rounded font-medium text-on-surface-variant">Ventas</span>
+<span class="text-xs px-2 py-0.5 bg-surface-container rounded font-medium text-on-surface-variant">Prioritario</span>
+</div>
+</div>
+</div>
+<!-- Result Item 2 (Image with Preview) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-start gap-md hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center shrink-0 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A macro shot of a sleek architectural blueprint on a drafting table. Soft natural light illuminates the technical details, with a palette of whites, light grays, and deep navy blue lines. The mood is precise and clean, matching the minimalist professional aesthetic of DriveSync." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6bNybX04c5W5ecDg-eBTX1YM-FJt9r_dQPX2ZhGjswHzd9AGquKGCFbpjzY9iH-zhmj1yYhm2ni6u1KP3OCI8eQMHRWffeuewFkdQLfnWhdoF2F9NuMjrpBZQPvYMNO3gyxXk-KoHpndjkvkksG-JImLUe24MzkG4DMuKSFRjDUOmBS8PuevR5BGV8juDRr7WmDxykrr65wilOZePCqnei65qrr7rDQJO5llWZbnFPHoPypaeUwNcHQ"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-title-lg text-body-lg text-on-surface group-hover:text-primary transition-colors">Plano_Maestro_<span class="search-highlight">Proyectos_2024</span>.jpg</h3>
+<span class="text-label-md font-label-md text-on-surface-variant">5 de ene.</span>
+</div>
+<p class="text-body-md text-on-surface-variant mt-1">Localizado en: /Dropbox/Arquitectura/Revisiones</p>
+</div>
+</div>
+<!-- Result Item 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-start gap-md hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-12 h-12 bg-primary-container rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container">description</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-title-lg text-body-lg text-on-surface group-hover:text-primary transition-colors">Notas_Reunión_<span class="search-highlight">Proyectos</span>.docx</h3>
+<span class="text-label-md font-label-md text-on-surface-variant">Ayer</span>
+</div>
+<p class="text-body-md text-on-surface-variant mt-1 line-clamp-2">
+                        Se discutieron los plazos de entrega para el año fiscal <span class="search-highlight">2024</span>. Los interesados acordaron mover el presupuesto de I+D...
+                    </p>
+</div>
+</div>
+<!-- Result Item 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-start gap-md hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant">folder</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-title-lg text-body-lg text-on-surface group-hover:text-primary transition-colors">Carpeta: <span class="search-highlight">Proyectos 2024</span></h3>
+<span class="text-label-md font-label-md text-on-surface-variant">Nueva</span>
+</div>
+<p class="text-body-md text-on-surface-variant mt-1">48 elementos dentro • Última modificación hace 1 hora</p>
+</div>
+</div>
+</div>
+<!-- No more results feedback -->
+<div class="py-xl text-center">
+<p class="text-on-surface-variant font-body-md italic">¿No encuentras lo que buscas? Intenta con términos más generales.</p>
+</div>
+</main>
+<!-- Navigation Shells -->
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface-container border-t border-outline-variant rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-label-md text-label-md mt-1">Files</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-5 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-label-md text-label-md mt-1">Search</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md mt-1">Updates</span>
+</div>
+</nav>
+<!-- Side Navigation Drawer (Tablet/Desktop Only) -->
+<aside class="hidden md:flex fixed left-0 top-16 h-[calc(100vh-64px)] w-72 z-40 flex-col py-lg bg-surface border-r border-outline-variant">
+<div class="px-6 pb-6">
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">P</div>
+<div>
+<h4 class="font-label-lg text-on-surface leading-tight">Productivity Pro</h4>
+<p class="text-xs text-on-surface-variant">Storage: 85% full</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col flex-1 overflow-y-auto">
+<div class="text-on-surface-variant mx-3 my-1 px-4 py-3 hover:bg-surface-container-highest rounded-full flex items-center gap-4 transition-colors">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-lg">Recent</span>
+</div>
+<div class="text-on-surface-variant mx-3 my-1 px-4 py-3 hover:bg-surface-container-highest rounded-full flex items-center gap-4 transition-colors">
+<span class="material-symbols-outlined">cloud_off</span>
+<span class="font-body-lg">Offline</span>
+</div>
+<div class="text-on-surface-variant mx-3 my-1 px-4 py-3 hover:bg-surface-container-highest rounded-full flex items-center gap-4 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+<span class="font-body-lg">Trash</span>
+</div>
+<div class="bg-secondary-container text-on-secondary-container rounded-full mx-3 my-1 px-4 py-3 flex items-center gap-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-body-lg">Search</span>
+</div>
+<div class="text-on-surface-variant mx-3 my-1 px-4 py-3 hover:bg-surface-container-highest rounded-full flex items-center gap-4 transition-colors mt-auto">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-lg">Settings</span>
+</div>
+</nav>
+</aside>
+<script>
+        // Micro-interaction for search focus
+        const searchInput = document.querySelector('input');
+        const searchBar = searchInput.parentElement;
+
+        searchInput.addEventListener('focus', () => {
+            searchBar.classList.add('shadow-md');
+        });
+
+        searchInput.addEventListener('blur', () => {
+            searchBar.classList.remove('shadow-md');
+        });
+
+        // Filter chip selection logic
+        const filterButtons = document.querySelectorAll('button.border-outline-variant');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('filter-chip-active', 'text-primary');
+                    const icon = b.querySelector('.material-symbols-outlined');
+                    if (icon && icon.textContent === 'check') {
+                        icon.style.display = 'none';
+                    }
+                });
+                btn.classList.add('filter-chip-active', 'text-primary');
+                const icon = btn.querySelector('.material-symbols-outlined');
+                // Simple toggle logic for demo
+            });
+        });
+    </script>
+</body></html>

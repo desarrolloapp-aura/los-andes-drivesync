@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>DriveSync - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#930004",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#005320",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#edeeef",
+                    "secondary-container": "#86f898",
+                    "secondary": "#006e2c",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-surface": "#191c1d",
+                    "primary": "#0058bd",
+                    "on-tertiary-fixed": "#410001",
+                    "on-tertiary-container": "#fffbff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-primary-fixed": "#001a41",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#fefcff",
+                    "on-secondary-container": "#00722f",
+                    "primary-fixed-dim": "#adc6ff",
+                    "background": "#f8f9fa",
+                    "surface-dim": "#d9dadb",
+                    "primary-container": "#2771df",
+                    "on-secondary-fixed": "#002108",
+                    "on-surface-variant": "#424753",
+                    "surface": "#f8f9fa",
+                    "secondary-fixed-dim": "#6ddd81",
+                    "surface-variant": "#e1e3e4",
+                    "on-primary": "#ffffff",
+                    "outline": "#727785",
+                    "tertiary-container": "#d9372b",
+                    "on-primary-fixed-variant": "#004494",
+                    "tertiary-fixed-dim": "#ffb4a9",
+                    "tertiary-fixed": "#ffdad5",
+                    "outline-variant": "#c2c6d5",
+                    "on-background": "#191c1d",
+                    "secondary-fixed": "#89fa9b",
+                    "tertiary": "#b51b15",
+                    "inverse-primary": "#adc6ff",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-bright": "#f8f9fa",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#005ac1"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "gutter": "16px",
+                    "md": "16px",
+                    "unit": "4px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "xl": "32px",
+                    "margin-tablet": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Roboto Flex"],
+                    "headline-lg-mobile": ["Product Sans"],
+                    "body-lg": ["Roboto Flex"],
+                    "title-lg": ["Product Sans"],
+                    "headline-lg": ["Product Sans"],
+                    "label-lg": ["Roboto Flex"],
+                    "label-md": ["Roboto Flex"],
+                    "display-lg": ["Product Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                    "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                    "display-lg": ["45px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f8f9fa;
+        }
+        .press-ripple-effect:active {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        @keyframes spin-sync {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .sync-anim {
+            animation: spin-sync 2s linear infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" style="font-size: 28px;">cloud_sync</span>
+<h1 class="font-title-lg text-title-lg text-primary dark:text-primary-fixed-dim tracking-tight">DriveSync</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a smiling UX designer in a bright, modern studio. The lighting is soft and high-key, emphasizing a clean and minimalist aesthetic. The background is a soft gray with subtle geometric architectural details. The overall mood is reliable and friendly, perfectly matching a productivity-focused application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaTDb9DL-i97KI20v4KUyadLf_zD_vkBXRw0yUa_2hkTpWFHrCegiSZNcmv_p8PhJwvREKH8eTcFPkCcbq4p7KiKq4x7G3VBrzm33TJQwvNeUDfLcXEOvCR7gz-qxp0cPVxoQEjaKcDePe7JzIaBYKgd0T--AiQV7lpZgWrh0-5wpDdbOCaWRzStOObRizxZd0szSVtqphuiMvb6KZAgVVWRD5qGXpf-ZgrHFLe9Xwd15av2o8vP1BYw"/>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile max-w-4xl mx-auto space-y-6">
+<!-- Status Card (Bento Style Item) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col items-center text-center space-y-4">
+<div class="p-4 bg-secondary-container rounded-full text-on-secondary-container">
+<span class="material-symbols-outlined" style="font-size: 48px; font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Sincronizado hace 2 minutos</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Todos tus archivos locales están actualizados en la nube.</p>
+</div>
+</section>
+<!-- Sync Button Component -->
+<section class="flex justify-center py-4">
+<button class="group bg-primary text-on-primary font-label-lg text-label-lg px-xl py-lg rounded-full flex items-center gap-sm transition-all duration-300 hover:shadow-lg active:scale-95" id="syncBtn">
+<span class="material-symbols-outlined" id="syncIcon" style="font-variation-settings: 'FILL' 0, 'wght' 400;">sync</span>
+<span class="tracking-wide">Sincronizar</span>
+</button>
+</section>
+<!-- Recent Files Section -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="font-title-lg text-title-lg-mobile text-on-surface">Archivos recientes</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">Ver todos</button>
+</div>
+<!-- List Layout -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl overflow-hidden">
+<!-- List Item 1 -->
+<div class="h-[72px] flex items-center px-md hover:bg-surface-container-high transition-colors cursor-pointer border-b border-outline-variant last:border-b-0">
+<div class="w-10 h-10 flex items-center justify-center bg-surface-container-highest rounded-lg mr-md">
+<span class="material-symbols-outlined text-on-surface-variant">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-lg text-body-lg text-on-surface truncate">Presupuesto_Q3_2024.pdf</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Modificado hace 4 horas</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant ml-sm">more_vert</span>
+</div>
+<!-- List Item 2 -->
+<div class="h-[72px] flex items-center px-md hover:bg-surface-container-high transition-colors cursor-pointer border-b border-outline-variant last:border-b-0">
+<div class="w-10 h-10 flex items-center justify-center bg-surface-container-highest rounded-lg mr-md">
+<span class="material-symbols-outlined text-on-surface-variant">image</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-lg text-body-lg text-on-surface truncate">Diseño_Interfaz_Final.png</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Modificado ayer</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant ml-sm">more_vert</span>
+</div>
+<!-- List Item 3 -->
+<div class="h-[72px] flex items-center px-md hover:bg-surface-container-high transition-colors cursor-pointer border-b border-outline-variant last:border-b-0">
+<div class="w-10 h-10 flex items-center justify-center bg-surface-container-highest rounded-lg mr-md">
+<span class="material-symbols-outlined text-on-surface-variant">folder</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-lg text-body-lg text-on-surface truncate">Documentación Técnica</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Carpeta compartida</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant ml-sm">more_vert</span>
+</div>
+<!-- List Item 4 -->
+<div class="h-[72px] flex items-center px-md hover:bg-surface-container-high transition-colors cursor-pointer border-b border-outline-variant last:border-b-0">
+<div class="w-10 h-10 flex items-center justify-center bg-surface-container-highest rounded-lg mr-md">
+<span class="material-symbols-outlined text-on-surface-variant">table_chart</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-lg text-body-lg text-on-surface truncate">Listado_Precios_Agosto.xlsx</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Modificado hace 2 días</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant ml-sm">more_vert</span>
+</div>
+</div>
+</section>
+<!-- Storage Info Card (Asymmetric Layout element) -->
+<section class="bg-surface-container-high rounded-xl p-lg space-y-sm">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-lg text-label-lg text-on-surface">Almacenamiento en la nube</span>
+<span class="font-label-lg text-label-lg text-primary">85%</span>
+</div>
+<div class="w-full bg-outline-variant h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant pt-xs text-right">12.8 GB de 15 GB utilizados</p>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface-container dark:bg-surface-container-high border-t border-outline-variant rounded-t-xl">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-full px-5 py-1 scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<!-- Files -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:bg-surface-container-highest transition-all duration-150 active:scale-90" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-label-md text-label-md">Files</span>
+</a>
+<!-- Search -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:bg-surface-container-highest transition-all duration-150 active:scale-90" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md">Search</span>
+</a>
+<!-- Updates -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:bg-surface-container-highest transition-all duration-150 active:scale-90" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">Updates</span>
+</a>
+</nav>
+<script>
+        const syncBtn = document.getElementById('syncBtn');
+        const syncIcon = document.getElementById('syncIcon');
+
+        syncBtn.addEventListener('click', () => {
+            syncIcon.classList.add('sync-anim');
+            syncBtn.classList.add('opacity-80', 'pointer-events-none');
+            
+            // Simulate sync finish after 3 seconds
+            setTimeout(() => {
+                syncIcon.classList.remove('sync-anim');
+                syncBtn.classList.remove('opacity-80', 'pointer-events-none');
+                
+                // Optional: Change text feedback
+                const label = syncBtn.querySelector('span:last-child');
+                const originalText = label.textContent;
+                label.textContent = '¡Listo!';
+                
+                setTimeout(() => {
+                    label.textContent = originalText;
+                }, 2000);
+            }, 3000);
+        });
+
+        // Ripples for list items
+        document.querySelectorAll('.cursor-pointer').forEach(item => {
+            item.addEventListener('mousedown', function(e) {
+                const rect = item.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.width = '100px';
+                ripple.style.height = '100px';
+                ripple.style.background = 'rgba(0, 0, 0, 0.05)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.transform = 'translate(-50%, -50%) scale(0)';
+                ripple.style.transition = 'transform 0.4s ease-out, opacity 0.4s';
+                ripple.style.pointerEvents = 'none';
+                
+                item.style.position = 'relative';
+                item.style.overflow = 'hidden';
+                item.appendChild(ripple);
+                
+                requestAnimationFrame(() => {
+                    ripple.style.transform = 'translate(-50%, -50%) scale(4)';
+                });
+                
+                setTimeout(() => {
+                    ripple.style.opacity = '0';
+                    setTimeout(() => ripple.remove(), 400);
+                }, 300);
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DriveSync - Sin Conexión</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Local fallback for Product Sans style as it's proprietary, using a clean sans-serif stack -->
+<style>
+        body {
+            font-family: 'Roboto Flex', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-product {
+            font-family: 'Product Sans', 'Roboto Flex', sans-serif;
+        }
+        .ripple-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .ripple-effect:after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #000 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform .5s, opacity 1s;
+        }
+        .ripple-effect:active:after {
+            transform: scale(0, 0);
+            opacity: .3;
+            transition: 0s;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#930004",
+                      "error": "#ba1a1a",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed-variant": "#005320",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#edeeef",
+                      "secondary-container": "#86f898",
+                      "secondary": "#006e2c",
+                      "surface-container-highest": "#e1e3e4",
+                      "on-surface": "#191c1d",
+                      "primary": "#0058bd",
+                      "on-tertiary-fixed": "#410001",
+                      "on-tertiary-container": "#fffbff",
+                      "inverse-on-surface": "#f0f1f2",
+                      "on-primary-fixed": "#001a41",
+                      "primary-fixed": "#d8e2ff",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-primary-container": "#fefcff",
+                      "on-secondary-container": "#00722f",
+                      "primary-fixed-dim": "#adc6ff",
+                      "background": "#f8f9fa",
+                      "surface-dim": "#d9dadb",
+                      "primary-container": "#2771df",
+                      "on-secondary-fixed": "#002108",
+                      "on-surface-variant": "#424753",
+                      "surface": "#f8f9fa",
+                      "secondary-fixed-dim": "#6ddd81",
+                      "surface-variant": "#e1e3e4",
+                      "on-primary": "#ffffff",
+                      "outline": "#727785",
+                      "tertiary-container": "#d9372b",
+                      "on-primary-fixed-variant": "#004494",
+                      "tertiary-fixed-dim": "#ffb4a9",
+                      "tertiary-fixed": "#ffdad5",
+                      "outline-variant": "#c2c6d5",
+                      "on-background": "#191c1d",
+                      "secondary-fixed": "#89fa9b",
+                      "tertiary": "#b51b15",
+                      "inverse-primary": "#adc6ff",
+                      "surface-container-low": "#f3f4f5",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#2e3132",
+                      "surface-container-high": "#e7e8e9",
+                      "surface-bright": "#f8f9fa",
+                      "on-tertiary": "#ffffff",
+                      "surface-tint": "#005ac1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "margin-mobile": "16px",
+                      "gutter": "16px",
+                      "md": "16px",
+                      "unit": "4px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "xl": "32px",
+                      "margin-tablet": "24px"
+              },
+              "fontFamily": {
+                      "body-md": ["Roboto Flex"],
+                      "headline-lg-mobile": ["Roboto Flex"],
+                      "body-lg": ["Roboto Flex"],
+                      "title-lg": ["Roboto Flex"],
+                      "headline-lg": ["Roboto Flex"],
+                      "label-lg": ["Roboto Flex"],
+                      "label-md": ["Roboto Flex"],
+                      "display-lg": ["Roboto Flex"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                      "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                      "display-lg": ["45px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-50">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" style="font-variation-settings: 'wght' 200;">cloud_sync</span>
+<h1 class="font-title-lg text-title-lg text-primary dark:text-primary-fixed-dim tracking-tight">DriveSync</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional user profile photo with a clean studio background, minimalist lighting, and high-quality resolution. The subject is a productivity-focused professional with a friendly expression. The aesthetic is modern and integrated with the light-mode UI colors, featuring soft blue and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVNl0m25q7GSsJRR-QZd_Qg-6MMwQ60Bnyfovuz39h6CZAlzbNEb7-aYRBFdSe0Ex5yzWpPWYLSHg9tyMBHJvVpWmt6HdBPqhC8X8BaVySaOJ497F7IPMWL9Zoo1m5ZSJc8u5ete4RG9iwvIaPop4R61oDamljRHfCeQQ-565wv_i_250Qfw8W0-ebCIYJwAUAcfQHa7tnKy4a8AJSARlyNX622moo1wwMZJ0xuR4s4MpcmbifzSSUWA"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile pt-16 pb-20">
+<div class="w-full max-w-md text-center flex flex-col items-center gap-lg">
+<!-- Illustration Area -->
+<div class="relative w-64 h-64 md:w-80 md:h-80 flex items-center justify-center">
+<!-- Decorative Background Element -->
+<div class="absolute inset-0 bg-surface-container-low rounded-full scale-90 opacity-50"></div>
+<!-- The Illustration: Custom visual for "Sin conexión" -->
+<div class="relative z-10 animate-float">
+<img class="w-full h-auto drop-shadow-sm" data-alt="A modern, minimalist digital illustration in the iconic Google color palette of primary blue, red, yellow, and green. The central subject is a whimsical, slightly sad stylized cloud character with a small disconnected ethernet cable hanging below it. The style is flat, clean, and friendly, using soft rounded shapes and generous negative space against a pristine white background. The lighting is bright and optimistic despite the error theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB7OsfbGW-Uks8vmSxgdtbx8Uz1JngVQoKxcd63kBg5vEu_8uK5C30WGn-7yoVV4lqyfF2CJObmAP8HNuh2bEIj0ox5cp4yxhJwjr2WA-NlujodCEM3s2iIGbAEyXbgKjKXTHAaWQcknhJnO3jDVK2Wb-ZQaZNN-Rgqhx1og9zo_d9VFXxjFwItUHMHeCrQZ-P2Gp_GwrQUxJpUiqKcpv1KOgJDDcGtTlIdgOYpM8pWMlM8XcaygtPTQ"/>
+</div>
+</div>
+<!-- Error Messaging -->
+<div class="space-y-sm">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface font-medium">Sin conexión a internet</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[280px] mx-auto">
+                    Parece que tu dispositivo no puede conectarse. Revisa tu Wi-Fi o datos móviles.
+                </p>
+</div>
+<!-- Action Area -->
+<div class="mt-md w-full px-xl">
+<button class="w-full py-4 bg-primary text-on-primary rounded-full font-label-lg text-label-lg shadow-sm hover:bg-primary-container transition-all active:scale-95 ripple-effect flex items-center justify-center gap-sm" onclick="handleRetry()">
+<span class="material-symbols-outlined" id="retry-icon" style="font-variation-settings: 'wght' 300;">refresh</span>
+<span id="retry-text">Reintentar</span>
+</button>
+<button class="mt-sm w-full py-3 bg-transparent text-primary font-label-lg text-label-lg rounded-full hover:bg-surface-container-high transition-colors">
+                    Ver archivos locales
+                </button>
+</div>
+<!-- Status Indicator -->
+<div class="mt-lg flex items-center gap-xs px-4 py-2 bg-surface-container-low rounded-full border border-outline-variant">
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">Modo fuera de línea activado</span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Hidden on desktop via design logic, shown here as it's a top-level context) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface-container dark:bg-surface-container-high border-t border-outline-variant md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 200;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 200;">folder_open</span>
+<span class="font-label-md text-label-md">Files</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 200;">search</span>
+<span class="font-label-md text-label-md">Search</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 200;">notifications</span>
+<span class="font-label-md text-label-md">Updates</span>
+</div>
+</nav>
+<script>
+        function handleRetry() {
+            const icon = document.getElementById('retry-icon');
+            const text = document.getElementById('retry-text');
+            
+            // Visual feedback for retry action
+            icon.classList.add('animate-spin');
+            text.innerText = 'Buscando red...';
+            
+            setTimeout(() => {
+                icon.classList.remove('animate-spin');
+                text.innerText = 'Reintentar';
+                // Simulated logic: in a real app, check navigator.onLine here
+            }, 2000);
+        }
+
+        // Handle navigation active states (Internal logic per prompt)
+        // Since we are in an error state on "Home", we keep home visible but user is effectively disconnected
+    </script>
+</body></html>

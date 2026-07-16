@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DriveSync - Mis Archivos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Product Sans placeholder - using Roboto Flex as fallback if not available -->
+<style>
+        body {
+            font-family: 'Roboto Flex', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .sync-check {
+            font-variation-settings: 'FILL' 1, 'wght' 400;
+        }
+        .press-ripple-effect:active {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#930004",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#005320",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#edeeef",
+                        "secondary-container": "#86f898",
+                        "secondary": "#006e2c",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-surface": "#191c1d",
+                        "primary": "#0058bd",
+                        "on-tertiary-fixed": "#410001",
+                        "on-tertiary-container": "#fffbff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary-fixed": "#001a41",
+                        "primary-fixed": "#d8e2ff",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#fefcff",
+                        "on-secondary-container": "#00722f",
+                        "primary-fixed-dim": "#adc6ff",
+                        "background": "#f8f9fa",
+                        "surface-dim": "#d9dadb",
+                        "primary-container": "#2771df",
+                        "on-secondary-fixed": "#002108",
+                        "on-surface-variant": "#424753",
+                        "surface": "#f8f9fa",
+                        "secondary-fixed-dim": "#6ddd81",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary": "#ffffff",
+                        "outline": "#727785",
+                        "tertiary-container": "#d9372b",
+                        "on-primary-fixed-variant": "#004494",
+                        "tertiary-fixed-dim": "#ffb4a9",
+                        "tertiary-fixed": "#ffdad5",
+                        "outline-variant": "#c2c6d5",
+                        "on-background": "#191c1d",
+                        "secondary-fixed": "#89fa9b",
+                        "tertiary": "#b51b15",
+                        "inverse-primary": "#adc6ff",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#005ac1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "margin-tablet": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Roboto Flex"],
+                        "headline-lg-mobile": ["Product Sans", "Roboto Flex"],
+                        "body-lg": ["Roboto Flex"],
+                        "title-lg": ["Product Sans", "Roboto Flex"],
+                        "headline-lg": ["Product Sans", "Roboto Flex"],
+                        "label-lg": ["Roboto Flex"],
+                        "label-md": ["Roboto Flex"],
+                        "display-lg": ["Product Sans", "Roboto Flex"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                        "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                        "display-lg": ["45px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-2xl">cloud_sync</span>
+<h1 class="font-title-lg text-title-lg-mobile text-primary dark:text-primary-fixed-dim tracking-tight">DriveSync</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution headshot of a smiling developer in a bright, modern studio. The background is a soft, out-of-focus tech office with clean lines and subtle blue accents that match the DriveSync brand identity. Soft, natural lighting creates a clean and professional look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTSaL20hfs1jG60OxolsJrZUtw2pYdHsxVIG4wMMHPFvBCDBlugPPDBpAwjUAA3kPH79ZybnZSH9PYzjff1QJ2ekj7ea5TPAVS_I4yScWu3X6Wj1kOrdYZrRjnm4ffT8uE2CiMJ-GpEyNHpoMZQe-HL6p_ut0zOxMJolRUe13gTOStcy1FB_GousoqZxbgU5ZwmYoId9MQ-UzvBA2twbLJ9EiZ_GNuBSjnQUcEhhy3PP7j-juVg5567w"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-margin-mobile max-w-4xl mx-auto">
+<!-- Header Section -->
+<section class="flex justify-between items-end mb-lg mt-sm">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Mis Archivos</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">4.2 GB de 5 GB utilizados</p>
+</div>
+<button class="flex items-center gap-2 bg-primary-container text-on-primary-container px-lg py-sm rounded-full font-label-lg text-label-lg transition-all duration-200 hover:shadow-md active:scale-95" id="createFolderBtn">
+<span class="material-symbols-outlined">create_new_folder</span>
+                Nueva carpeta
+            </button>
+</section>
+<!-- Category Chips -->
+<div class="flex gap-sm overflow-x-auto scrollbar-hide mb-lg pb-2">
+<button class="bg-secondary-container text-on-secondary-container px-lg py-sm rounded-lg font-label-md text-label-md whitespace-nowrap">Todo</button>
+<button class="border border-outline-variant text-on-surface-variant px-lg py-sm rounded-lg font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-high transition-colors">Recientes</button>
+<button class="border border-outline-variant text-on-surface-variant px-lg py-sm rounded-lg font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-high transition-colors">Imágenes</button>
+<button class="border border-outline-variant text-on-surface-variant px-lg py-sm rounded-lg font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-high transition-colors">Documentos</button>
+<button class="border border-outline-variant text-on-surface-variant px-lg py-sm rounded-lg font-label-md text-label-md whitespace-nowrap hover:bg-surface-container-high transition-colors">Vídeos</button>
+</div>
+<!-- Folder Grid (Asymmetric Bento-like feel for folders) -->
+<div class="grid grid-cols-2 md:grid-cols-3 gap-gutter">
+<!-- Folder Item 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex flex-col gap-sm relative hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-4xl">folder</span>
+<span class="material-symbols-outlined text-secondary sync-check text-lg">check_circle</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Proyectos 2024</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">12 archivos • 1.2 GB</p>
+</div>
+<button class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+<!-- Folder Item 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex flex-col gap-sm relative hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-4xl">folder</span>
+<span class="material-symbols-outlined text-secondary sync-check text-lg">check_circle</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Facturas</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">45 archivos • 84 MB</p>
+</div>
+<button class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+<!-- Folder Item 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex flex-col gap-sm relative hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-4xl">folder</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">sync</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Fotos Familia</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">320 archivos • 2.1 GB</p>
+</div>
+<button class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+<!-- Folder Item 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex flex-col gap-sm relative hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-4xl">folder</span>
+<span class="material-symbols-outlined text-secondary sync-check text-lg">check_circle</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Backup Web</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">5 archivos • 450 MB</p>
+</div>
+<button class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+<!-- Folder Item 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex flex-col gap-sm relative hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-4xl">folder</span>
+<span class="material-symbols-outlined text-secondary sync-check text-lg">check_circle</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface truncate">Documentación</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">88 archivos • 120 MB</p>
+</div>
+<button class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Recent Files Section -->
+<section class="mt-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-title-lg text-title-lg text-on-surface">Archivos Recientes</h3>
+<button class="text-primary font-label-lg text-label-lg">Ver todos</button>
+</div>
+<div class="space-y-sm">
+<!-- List Item -->
+<div class="flex items-center gap-md p-sm bg-surface-container-low rounded-xl border border-transparent hover:border-outline-variant transition-all cursor-pointer">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-label-lg text-label-lg text-on-surface truncate">Plan_de_negocio.pdf</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">Modificado hace 2 horas • 2.4 MB</p>
+</div>
+<span class="material-symbols-outlined text-secondary sync-check">check_circle</span>
+</div>
+<div class="flex items-center gap-md p-sm bg-surface-container-low rounded-xl border border-transparent hover:border-outline-variant transition-all cursor-pointer">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist digital preview of a modern architectural design layout on a pristine white background. The image features clean vector lines and a professional blue and gray color palette, suggesting a high-quality PDF document preview for a business presentation. The lighting is perfectly even and bright." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcMAJ8GtN-wkEIP9wBc9AOJPe7h1FPo9PL-VpHcGyGBdQXWFpc8i-3TujLaLg6EQvoQgyPXdXqVaOVz-Tujwebj4EbwcJ4ods1UiLBrtQ4DTnRd97atzouEoEgTd_d4ZBqxq9s9pQghaDv_6XJu7GWNvv1UnnRhov9dvcdAOqcGpx_Jnbn2a-cp5lrSwa_1fqIVzxt2vGKp178XH_WVtsYlSg6WmY8FfquzsLPYtrHxttove27Rz2asg"/>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-label-lg text-label-lg text-on-surface truncate">Captura_Pantalla_01.png</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">Subido ayer • 1.1 MB</p>
+</div>
+<span class="material-symbols-outlined text-secondary sync-check">check_circle</span>
+</div>
+<div class="flex items-center gap-md p-sm bg-surface-container-low rounded-xl border border-transparent hover:border-outline-variant transition-all cursor-pointer">
+<div class="w-12 h-12 bg-surface-container-highest rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">table_chart</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-label-lg text-label-lg text-on-surface truncate">Presupuesto_Abril.xlsx</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">Sincronizando... • 456 KB</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant animate-spin">sync</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Sync FAB -->
+<div class="fixed bottom-24 right-margin-mobile z-40">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-lg flex items-center justify-center transition-transform hover:scale-110 active:scale-95 group overflow-hidden relative">
+<div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-3xl">sync</span>
+</button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface-container dark:bg-surface-container-high border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-full px-5 py-1" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+<span class="font-label-md text-label-md">Files</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1" href="#">
+<span class="material-symbols-outlined mb-1">search</span>
+<span class="font-label-md text-label-md">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1" href="#">
+<span class="material-symbols-outlined mb-1">notifications</span>
+<span class="font-label-md text-label-md">Updates</span>
+</a>
+</nav>
+<!-- Interaction Script -->
+<script>
+        document.getElementById('createFolderBtn').addEventListener('click', () => {
+            // Simple visual feedback for folder creation
+            const newFolder = `
+                <div class="bg-surface-container-lowest border border-primary p-md rounded-xl flex flex-col gap-sm relative animate-pulse">
+                    <div class="flex justify-between items-start">
+                        <span class="material-symbols-outlined text-primary text-4xl">folder</span>
+                        <span class="material-symbols-outlined text-on-surface-variant text-lg">sync</span>
+                    </div>
+                    <div>
+                        <h3 class="font-label-lg text-label-lg text-on-surface truncate">Nueva carpeta</h3>
+                        <p class="font-label-md text-label-md text-on-surface-variant">Creando...</p>
+                    </div>
+                </div>
+            `;
+            const grid = document.querySelector('.grid');
+            const firstChild = grid.firstChild;
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = newFolder;
+            grid.insertBefore(tempDiv.firstElementChild, grid.firstChild);
+            
+            setTimeout(() => {
+                const element = grid.firstChild;
+                element.classList.remove('animate-pulse', 'border-primary');
+                element.querySelector('p').innerText = '0 archivos • 0 KB';
+                element.querySelector('.material-symbols-outlined.text-lg').innerText = 'check_circle';
+                element.querySelector('.material-symbols-outlined.text-lg').classList.add('text-secondary', 'sync-check');
+            }, 2000);
+        });
+    </script>
+</body></html>

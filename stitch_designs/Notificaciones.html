@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'Product Sans';
+            src: local('Product Sans');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'Product Sans';
+            src: local('Product Sans Bold');
+            font-weight: 700;
+        }
+        
+        body {
+            font-family: 'Roboto Flex', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .press-ripple-effect:active {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e1e3e4;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#930004",
+                      "error": "#ba1a1a",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed-variant": "#005320",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#edeeef",
+                      "secondary-container": "#86f898",
+                      "secondary": "#006e2c",
+                      "surface-container-highest": "#e1e3e4",
+                      "on-surface": "#191c1d",
+                      "primary": "#0058bd",
+                      "on-tertiary-fixed": "#410001",
+                      "on-tertiary-container": "#fffbff",
+                      "inverse-on-surface": "#f0f1f2",
+                      "on-primary-fixed": "#001a41",
+                      "primary-fixed": "#d8e2ff",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-primary-container": "#fefcff",
+                      "on-secondary-container": "#00722f",
+                      "primary-fixed-dim": "#adc6ff",
+                      "background": "#f8f9fa",
+                      "surface-dim": "#d9dadb",
+                      "primary-container": "#2771df",
+                      "on-secondary-fixed": "#002108",
+                      "on-surface-variant": "#424753",
+                      "surface": "#f8f9fa",
+                      "secondary-fixed-dim": "#6ddd81",
+                      "surface-variant": "#e1e3e4",
+                      "on-primary": "#ffffff",
+                      "outline": "#727785",
+                      "tertiary-container": "#d9372b",
+                      "on-primary-fixed-variant": "#004494",
+                      "tertiary-fixed-dim": "#ffb4a9",
+                      "tertiary-fixed": "#ffdad5",
+                      "outline-variant": "#c2c6d5",
+                      "on-background": "#191c1d",
+                      "secondary-fixed": "#89fa9b",
+                      "tertiary": "#b51b15",
+                      "inverse-primary": "#adc6ff",
+                      "surface-container-low": "#f3f4f5",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#2e3132",
+                      "surface-container-high": "#e7e8e9",
+                      "surface-bright": "#f8f9fa",
+                      "on-tertiary": "#ffffff",
+                      "surface-tint": "#005ac1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "margin-mobile": "16px",
+                      "gutter": "16px",
+                      "md": "16px",
+                      "unit": "4px",
+                      "lg": "24px",
+                      "sm": "8px",
+                      "xl": "32px",
+                      "margin-tablet": "24px"
+              },
+              "fontFamily": {
+                      "body-md": ["Roboto Flex"],
+                      "headline-lg-mobile": ["Product Sans"],
+                      "body-lg": ["Roboto Flex"],
+                      "title-lg": ["Product Sans"],
+                      "headline-lg": ["Product Sans"],
+                      "label-lg": ["Roboto Flex"],
+                      "label-md": ["Roboto Flex"],
+                      "display-lg": ["Product Sans"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                      "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "400"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                      "display-lg": ["45px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-20 md:pb-0 md:pt-16">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center px-margin-mobile h-16 w-full fixed top-0 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">cloud_sync</span>
+<h1 class="font-title-lg text-title-lg-mobile text-primary dark:text-primary-fixed-dim tracking-tight">DriveSync</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">search</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A close-up, high-quality professional portrait of a tech-savvy user in a bright, modern office setting. The lighting is soft and natural, reflecting a clean light-mode aesthetic. The individual looks confident and focused, wearing minimalist business-casual attire. The background is softly blurred to emphasize the profile, following a premium minimalist design philosophy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYQKt8cB5uR_pqTwkdnUw9r3h8wLOod2szmoG5cSd9qkrGXPi2Hmgh3OUhISJFC2ampY3smhMV5O33SUfvMOTynyybhZrnxGyHIRIql0Apw2mpz4nYnpH3IWfghsgLYlAxJiOdeCy_pUibyTrHELR5QEDQwi3MRg28KGgd8GesiDKevsOAliXg950b5ZrJrlt5kMzqrN_2F-FaVG2x3BFG99eSYjwBQYSK3E2UdyBW8NY2YqW_eNoMAw"/>
+</div>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-margin-mobile pt-20 md:pt-12">
+<!-- Page Title & Quick Actions -->
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Notificaciones</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Controla el estado de tus archivos y sistema</p>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-outline-variant hover:bg-surface-container-high transition-all font-label-lg text-label-lg text-primary">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+                Marcar todo
+            </button>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-2 mb-lg overflow-x-auto pb-2 custom-scrollbar">
+<button class="px-4 py-1.5 rounded-lg border border-transparent bg-primary/10 text-primary font-label-md text-label-md whitespace-nowrap">
+                Todas
+            </button>
+<button class="px-4 py-1.5 rounded-lg border border-outline-variant hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-md text-label-md whitespace-nowrap">
+                Conflictos
+            </button>
+<button class="px-4 py-1.5 rounded-lg border border-outline-variant hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-md text-label-md whitespace-nowrap">
+                Sincronización
+            </button>
+<button class="px-4 py-1.5 rounded-lg border border-outline-variant hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-md text-label-md whitespace-nowrap">
+                Sistema
+            </button>
+</div>
+<!-- Notifications Container -->
+<div class="space-y-4">
+<!-- Conflict Alert Card -->
+<div class="bg-surface-container-lowest border border-error/20 rounded-xl overflow-hidden transition-all hover:border-error/50">
+<div class="p-4 flex gap-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-title-lg text-body-lg text-on-surface font-semibold">Conflicto de edición detectado</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">Ahora</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                            "Reporte_Finanzas_Q3.xlsx" ha sido modificado en otro dispositivo. Elige qué versión conservar.
+                        </p>
+<div class="mt-4 flex gap-3">
+<button class="px-4 py-2 bg-error text-on-error rounded-lg font-label-lg text-label-lg hover:shadow-lg transition-all">Resolver ahora</button>
+<button class="px-4 py-2 border border-outline-variant text-on-surface-variant rounded-lg font-label-lg text-label-lg hover:bg-surface-container-high transition-all">Ignorar</button>
+</div>
+</div>
+</div>
+</div>
+<!-- System Update Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden transition-all hover:bg-surface-container-low">
+<div class="p-4 flex gap-4">
+<div class="flex-shrink-0 w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">update</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<h3 class="font-title-lg text-body-lg text-on-surface font-semibold">Actualización del sistema</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">Hace 2h</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                            La versión 2.4.0 ya está disponible. Incluye mejoras en la velocidad de sincronización de archivos pesados.
+                        </p>
+<div class="mt-3">
+<button class="text-primary font-label-lg text-label-lg flex items-center gap-1 hover:underline">
+                                Ver notas de la versión
+                                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sync History List -->
+<div class="mt-xl">
+<h3 class="font-label-lg text-label-lg text-outline mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                    HISTORIAL DE HOY
+                </h3>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl divide-y divide-outline-variant">
+<!-- Item 1 -->
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors group">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-lg text-body-lg text-on-surface">branding_assets_final.zip</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">Sincronizado exitosamente • 4.2 MB</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Item 2 -->
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors group">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">image</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-lg text-body-lg text-on-surface">hero_shot_01.png</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">Subido a la nube • 12:45 PM</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+</div>
+<!-- Item 3 -->
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors group">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">folder</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-body-lg text-body-lg text-on-surface">Carpeta "Proyecto Omega"</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">24 archivos actualizados • 10:30 AM</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">sync</span>
+</div>
+</div>
+</div>
+<!-- Bento Status Card -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-lg">
+<div class="bg-primary/5 p-6 rounded-2xl border border-primary/10 relative overflow-hidden group">
+
+<div class="relative z-10">
+<h4 class="font-title-lg text-title-lg text-primary">Almacenamiento</h4>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="text-3xl font-bold text-on-surface">85.4</span>
+<span class="text-on-surface-variant">/ 100 GB</span>
+</div>
+<div class="w-full bg-outline-variant h-2 rounded-full mt-3 overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+<p class="mt-4 font-body-md text-body-md text-on-surface-variant">Quedan 14.6 GB. Considera liberar espacio pronto.</p>
+</div>
+</div>
+<div class="bg-surface-container-high p-6 rounded-2xl border border-outline-variant flex flex-col justify-between">
+<div>
+<h4 class="font-title-lg text-title-lg text-on-surface">Seguridad</h4>
+<p class="mt-2 font-body-md text-body-md text-on-surface-variant">Tu conexión está cifrada de punto a punto y no hay amenazas detectadas.</p>
+</div>
+<div class="mt-6 flex items-center gap-3 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-lg text-label-lg">Estado Protegido</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface-container dark:bg-surface-container-high border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:bg-surface-container-highest transition-transform scale-95 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:bg-surface-container-highest transition-transform scale-95 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-label-md text-label-md">Files</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:bg-surface-container-highest transition-transform scale-95 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-md text-label-md">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-full px-5 py-1 transition-transform scale-95 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="font-label-md text-label-md">Updates</span>
+</a>
+</nav>
+<!-- Floating Action Button (FAB) - For quick sync on home/dashboard -->
+<!-- Suppressed on detailed notification screen per logic instructions -->
+<script>
+        // Micro-interaction for notification removal (simulated)
+        document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if(e.target.innerText === 'Ignorar') {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateX(20px)';
+                    setTimeout(() => {
+                        card.remove();
+                    }, 300);
+                }
+            });
+        });
+
+        // Toggle Mark All state
+        const markAllBtn = document.querySelector('button:has(span:contains("done_all"))');
+        if(markAllBtn) {
+            markAllBtn.addEventListener('click', () => {
+                document.querySelectorAll('.font-semibold').forEach(title => {
+                    title.classList.remove('font-semibold');
+                    title.classList.add('font-normal');
+                });
+                markAllBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">done</span> Leído';
+                markAllBtn.classList.add('bg-surface-container-highest');
+            });
+        }
+    </script>
+</body></html>
