@@ -60,7 +60,7 @@ export default function SettingsScreen() {
         <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
           <CustomIcon name="arrow_back" size={24} color={colors.primary} />
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: colors.text }]}>Configuración</Text>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.headerTitle, { color: colors.text }]}>Configuración</Text>
         <View style={{ width: 40 }} />
       </View>
 
@@ -68,24 +68,24 @@ export default function SettingsScreen() {
         {/* User profile info */}
         <View style={[styles.profileCard, { backgroundColor: colors.card, borderColor: colors.outline + '15' }]}>
           <View style={[styles.avatar, { backgroundColor: colors.primary }]}>
-            <Text style={styles.avatarText}>G</Text>
+            <Text maxFontSizeMultiplier={1.4} style={styles.avatarText}>G</Text>
           </View>
           <View style={styles.profileText}>
-            <Text style={[styles.profileName, { color: colors.text }]}>Google User</Text>
-            <Text style={[styles.profileEmail, { color: colors.textSecondary }]}>drive.sync.pro@gmail.com</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.profileName, { color: colors.text }]}>Google User</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.profileEmail, { color: colors.textSecondary }]}>drive.sync.pro@gmail.com</Text>
           </View>
           <TouchableOpacity style={[styles.logoutBtn, { borderColor: colors.error }]} onPress={handleLogout}>
-            <Text style={[styles.logoutBtnText, { color: colors.error }]}>Salir</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.logoutBtnText, { color: colors.error }]}>Salir</Text>
           </TouchableOpacity>
         </View>
 
         {/* Sync Settings */}
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Preferencias de Sincronización</Text>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.sectionTitle, { color: colors.text }]}>Preferencias de Sincronización</Text>
         <View style={[styles.settingsGroup, { backgroundColor: colors.card, borderColor: colors.outline + '15' }]}>
           <View style={styles.settingRow}>
             <View style={styles.settingTextContainer}>
-              <Text style={[styles.settingLabel, { color: colors.text }]}>Sincronizar solo con WiFi</Text>
-              <Text style={[styles.settingDesc, { color: colors.textSecondary }]}>Evita descargar archivos usando tu red de datos móviles.</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingLabel, { color: colors.text }]}>Sincronizar solo con WiFi</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingDesc, { color: colors.textSecondary }]}>Evita descargar archivos usando tu red de datos móviles.</Text>
             </View>
             <Switch
               value={onlyWifi}
@@ -96,8 +96,8 @@ export default function SettingsScreen() {
 
           <View style={styles.settingRow}>
             <View style={styles.settingTextContainer}>
-              <Text style={[styles.settingLabel, { color: colors.text }]}>Ahorro de batería inteligente</Text>
-              <Text style={[styles.settingDesc, { color: colors.textSecondary }]}>Bloquea la sincronización si la batería está por debajo del 30%.</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingLabel, { color: colors.text }]}>Ahorro de batería inteligente</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingDesc, { color: colors.textSecondary }]}>Bloquea la sincronización si la batería está por debajo del 30%.</Text>
             </View>
             <Switch
               value={saveBatteryMode}
@@ -108,8 +108,8 @@ export default function SettingsScreen() {
 
           <View style={[styles.settingRow, { borderBottomWidth: 0 }]}>
             <View style={styles.settingTextContainer}>
-              <Text style={[styles.settingLabel, { color: colors.text }]}>Sincronización automática</Text>
-              <Text style={[styles.settingDesc, { color: colors.textSecondary }]}>Busca cambios en la nube automáticamente al abrir la app.</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingLabel, { color: colors.text }]}>Sincronización automática</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingDesc, { color: colors.textSecondary }]}>Busca cambios en la nube automáticamente al abrir la app.</Text>
             </View>
             <Switch
               value={autoSync}
@@ -120,12 +120,12 @@ export default function SettingsScreen() {
         </View>
 
         {/* Maintenance */}
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Mantenimiento de Datos</Text>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.sectionTitle, { color: colors.text }]}>Mantenimiento de Datos</Text>
         <View style={[styles.settingsGroup, { backgroundColor: colors.card, borderColor: colors.outline + '15' }]}>
           <TouchableOpacity style={styles.actionRow} onPress={handleClear}>
             <View style={styles.actionTextContainer}>
-              <Text style={[styles.actionLabel, { color: colors.error }]}>Eliminar archivos descargados</Text>
-              <Text style={[styles.actionDesc, { color: colors.textSecondary }]}>Borra todas las copias locales de tus archivos de Drive.</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.actionLabel, { color: colors.error }]}>Eliminar archivos descargados</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.actionDesc, { color: colors.textSecondary }]}>Borra todas las copias locales de tus archivos de Drive.</Text>
             </View>
             <CustomIcon name="delete" size={20} color={colors.error} />
           </TouchableOpacity>
@@ -133,8 +133,8 @@ export default function SettingsScreen() {
 
         {/* Info */}
         <View style={styles.infoSection}>
-          <Text style={[styles.infoText, { color: colors.textSecondary }]}>Versión de la app: 1.0.0 (Expo SDK 57)</Text>
-          <Text style={[styles.infoText, { color: colors.textSecondary }]}>Estado: Sincronización Unidireccional Activa</Text>
+          <Text maxFontSizeMultiplier={1.4} style={[styles.infoText, { color: colors.textSecondary }]}>Versión de la app: 1.0.0 (Expo SDK 57)</Text>
+          <Text maxFontSizeMultiplier={1.4} style={[styles.infoText, { color: colors.textSecondary }]}>Estado: Sincronización Unidireccional Activa</Text>
         </View>
       </ScrollView>
     </SafeAreaView>

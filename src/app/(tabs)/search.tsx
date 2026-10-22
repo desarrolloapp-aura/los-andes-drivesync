@@ -1,10 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { StyleSheet, Text, View, TextInput, FlatList, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TextInput, FlatList, TouchableOpacity, Image, Platform, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSync, LocalFile } from '@/context/SyncContext';
 import { CustomIcon } from '@/components/CustomIcon';
 import { Colors } from '@/constants/theme';
-import { useColorScheme } from 'react-native';
+import { useColorScheme, Dimensions } from 'react-native';
+import { useTour } from '@/context/TourContext';
+import { TourOverlay } from '@/components/TourOverlay';
+import * as Sharing from 'expo-sharing';
+import * as IntentLauncher from 'expo-intent-launcher';
+import * as FileSystem from 'expo-file-system/legacy';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 type FilterType = 'all' | 'pdf' | 'image' | 'doc' | 'video' | 'txt';
 
@@ -15,6 +21,7 @@ export default function SearchScreen() {
   const colors = Colors[scheme];
 
   const { localFiles, refreshLocalFiles } = useSync();
+  const { currentStep, nextStep, skipTour } = useTour();
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeFilter, setActiveFilter] = useState<FilterType>('all');
 
@@ -41,18 +48,57 @@ export default function SearchScreen() {
     });
   };
 
-  const handleItemPress = (item: LocalFile) => {
-    router.push({
-      pathname: '/file-detail',
-      params: { 
-        name: item.name, 
-        path: item.path,
-        fullPath: item.fullPath,
-        type: item.type,
-        size: item.size.toString(),
-        syncedAt: item.syncedAt || ''
+  const getMimeType = (fileName: string) => {
+    const ext = fileName.split('.').pop()?.toLowerCase();
+    switch (ext) {
+      case 'pdf': return 'application/pdf';
+      case 'doc': return 'application/msword';
+      case 'docx': return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+      case 'xls': return 'application/vnd.ms-excel';
+      case 'xlsx': return 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+      case 'ppt': return 'application/vnd.ms-powerpoint';
+      case 'pptx': return 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
+      case 'jpg': case 'jpeg': return 'image/jpeg';
+      case 'png': return 'image/png';
+      case 'txt': return 'text/plain';
+      case 'mp4': return 'video/mp4';
+      default: return '*/*';
+    }
+  };
+
+  const getFileIconProps = (fileName: string) => {
+    const ext = fileName.split('.').pop()?.toLowerCase();
+    switch (ext) {
+      case 'pdf': return { name: 'file-pdf-box', color: '#D32F2F', bg: '#FFEBEE', isImage: false };
+      case 'xls': case 'xlsx': return { isImage: true, uri: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB76qdjOvaZhgKKS-nJ9vDUfvX9FuFz_SKCSZ2Ro096isgmbmo2YkcRGpKTuQzMnHknkzYJ_fKf2QxyJVyp0Fd99Ln5urAPfBvDdhLEv19Dasobd3zngjuUiWlptvzp-hyFF4Z-59snjyaSDVE2pQQFENv59PSViKw_hbyA314Y04sr4sBnVInQOaiE7s81bEv4U-7RNJsjJUquNOcrwVhwEOopmiZmKt-DX97QbRJC6UGeSZcanObM6Ky3eT7on545prA' };
+      case 'doc': case 'docx': return { isImage: true, uri: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAbxWK_OILNy3pgOVz5h7Itqq6crQZ0AQTI2KvJCw91_hjnvlcIhMH-FL5dlmmIIoO2AkrgS13MJLRMf0y51KKTotOLn4A_8C1WVSHqojOAQTD2UoSlYU1jS76lBifWju6lOmJLXAVTlwe9tRgb4AsskFCzRr_ogDc324X6QNoxlGQsYdEhT05qwZpwoQDwDJ9rBNLjicHzyszJBAEGLNIt1yGj7lFbkIPRG-N2WntiX3gy3AsS8VW4tfpfNBaNSi7It9k' };
+      case 'ppt': case 'pptx': return { isImage: true, uri: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDbuu4VqNtqWHEU0wtLcgkm2DJaNXatSXjR3He24sN_XKKn94snpP9TRZ5Yzt0vd71icQovm_wsk_vYHmSwmqz1N0ECrtIHByM06rM3USSQBEBKA6y37tl5D1euw0vugqNrK3VNDeap_MixfKGBvONBRgK1ZGQVq762xwDjLSTU8htVSdDDp-9niRy0guq-ftgfKMxXhu_CreWFhY6NGlZ6adMZR57SA3P592e_kGltXjPtUcG30lJWDJilUvXUH83mL70' };
+      case 'txt': return { name: 'file-document-outline', color: '#616161', bg: '#F5F5F5', isImage: false };
+      default: return { name: 'file-document-outline', color: colors.primary, bg: colors.backgroundElement, isImage: false };
+    }
+  };
+
+  const handleItemPress = async (item: LocalFile) => {
+    try {
+      if (Platform.OS === 'android') {
+        const contentUri = await FileSystem.getContentUriAsync(item.fullPath);
+        const mimeType = getMimeType(item.name);
+        await IntentLauncher.startActivityAsync('android.intent.action.VIEW', {
+          data: contentUri,
+          type: mimeType,
+          flags: 1,
+        });
+      } else {
+        await Sharing.shareAsync(item.fullPath);
       }
-    });
+    } catch (e) {
+      console.log('Error opening file:', e);
+      try {
+        await Sharing.shareAsync(item.fullPath);
+      } catch (e2) {
+        Alert.alert('Error', 'No se pudo abrir el archivo.');
+      }
+    }
   };
 
   const formatSize = (bytes: number) => {
@@ -63,28 +109,31 @@ export default function SearchScreen() {
   };
 
   const renderResultItem = ({ item }: { item: LocalFile }) => {
-    let iconBg = colors.outline + '15';
-    if (item.type === 'pdf') iconBg = colors.tertiary + '15';
-    else if (item.type === 'image') iconBg = colors.secondary + '15';
-    else if (item.type === 'video') iconBg = colors.primary + '15';
+    const iconProps = getFileIconProps(item.name);
 
     return (
       <TouchableOpacity 
         style={[styles.resultItem, { backgroundColor: colors.card, borderColor: colors.outline + '20' }]} 
         onPress={() => handleItemPress(item)}
       >
-        <View style={[styles.iconWrapper, { backgroundColor: iconBg }]}>
-          <CustomIcon name={item.type} size={24} color={colors.textSecondary} />
+        <View style={[styles.iconWrapper, { backgroundColor: item.type === 'image' || iconProps.isImage ? 'transparent' : iconProps.bg, overflow: 'hidden' }]}>
+          {item.type === 'image' ? (
+            <Image source={{ uri: `file://${item.fullPath}` }} style={{ width: '100%', height: '100%', resizeMode: 'cover' }} />
+          ) : iconProps.isImage ? (
+            <Image source={{ uri: iconProps.uri }} style={{ width: '100%', height: '100%', resizeMode: 'cover' }} />
+          ) : (
+            <MaterialCommunityIcons name={iconProps.name as any} size={28} color={iconProps.color} />
+          )}
         </View>
         <View style={styles.itemTextContent}>
-          <Text style={[styles.itemName, { color: colors.text }]} numberOfLines={1}>
+          <Text maxFontSizeMultiplier={1.4} style={[styles.itemName, { color: colors.text }]} numberOfLines={1}>
             {item.name}
           </Text>
-          <Text style={[styles.itemMeta, { color: colors.textSecondary }]}>
+          <Text maxFontSizeMultiplier={1.4} style={[styles.itemMeta, { color: colors.textSecondary }]}>
             {formatSize(item.size)} • Sincronizado: {item.syncedAt}
           </Text>
-          <Text style={[styles.itemPath, { color: colors.primary }]} numberOfLines={1}>
-            Ruta: /DriveSync/{item.path}
+          <Text maxFontSizeMultiplier={1.4} style={[styles.itemPath, { color: colors.primary }]} numberOfLines={1}>
+            Ruta: /Aura DriveSync/{item.path}
           </Text>
         </View>
       </TouchableOpacity>
@@ -99,7 +148,7 @@ export default function SearchScreen() {
       <View style={styles.searchBarContainer}>
         <View style={[styles.searchBar, { backgroundColor: colors.card, borderColor: colors.outline + '20' }]}>
           <CustomIcon name="search" size={24} color={colors.textSecondary} style={styles.searchIcon} />
-          <TextInput
+          <TextInput maxFontSizeMultiplier={1.4}
             style={[styles.input, { color: colors.text }]}
             placeholder="Buscar archivos offline..."
             placeholderTextColor={colors.textSecondary}
@@ -143,7 +192,7 @@ export default function SearchScreen() {
                 onPress={() => handleFilterPress(item.key as FilterType)}
               >
                 <CustomIcon name={item.icon} size={16} color={isActive ? colors.primary : colors.textSecondary} style={{ marginRight: 6 }} />
-                <Text style={[styles.filterChipText, { color: isActive ? colors.primary : colors.text, fontWeight: isActive ? 'bold' : '500' }]}>
+                <Text maxFontSizeMultiplier={1.4} style={[styles.filterChipText, { color: isActive ? colors.primary : colors.text, fontWeight: isActive ? 'bold' : '500' }]}>
                   {item.label}
                 </Text>
               </TouchableOpacity>
@@ -155,7 +204,7 @@ export default function SearchScreen() {
 
       {/* Results Section */}
       <View style={styles.resultsHeader}>
-        <Text style={[styles.resultsCountText, { color: colors.textSecondary }]}>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.resultsCountText, { color: colors.textSecondary }]}>
           {results.length === 1 ? '1 resultado encontrado' : `${results.length} resultados encontrados`}
         </Text>
       </View>
@@ -163,8 +212,8 @@ export default function SearchScreen() {
       {results.length === 0 ? (
         <View style={styles.noResultsContainer}>
           <CustomIcon name="info" size={60} color={colors.outline + '50'} />
-          <Text style={[styles.noResultsTitle, { color: colors.text }]}>Sin resultados</Text>
-          <Text style={[styles.noResultsDesc, { color: colors.textSecondary }]}>
+          <Text maxFontSizeMultiplier={1.4} style={[styles.noResultsTitle, { color: colors.text }]}>Sin resultados</Text>
+          <Text maxFontSizeMultiplier={1.4} style={[styles.noResultsDesc, { color: colors.textSecondary }]}>
             No encontramos ningún archivo local que coincida con tu búsqueda. Intenta cambiar los filtros o el texto.
           </Text>
         </View>
@@ -179,6 +228,27 @@ export default function SearchScreen() {
 
       {/* Spacer to avoid tab overlap */}
       <View style={{ height: 80 }} />
+
+      {currentStep === 4 && (
+        <TourOverlay
+          step={4}
+          totalSteps={6}
+          title="Búsqueda Inteligente"
+          description="Encuentra cualquier documento en milisegundos usando filtros rápidos y búsqueda avanzada offline."
+          iconName="search"
+          onNext={nextStep}
+          onSkip={skipTour}
+          topOffset={120}
+          pointerDirection="up"
+          holeRect={{
+            top: 6, // Approximate position of search bar
+            left: 16,
+            width: Dimensions.get('window').width - 32,
+            height: 56,
+            borderRadius: 28
+          }}
+        />
+      )}
     </View>
   );
 }
@@ -213,7 +283,7 @@ const styles = StyleSheet.create({
     padding: 0,
   },
   filtersWrapper: {
-    height: 48,
+    minHeight: 48,
   },
   filtersContainer: {
     paddingHorizontal: 16,
@@ -222,14 +292,16 @@ const styles = StyleSheet.create({
   filterChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    height: 36,
+    minHeight: 36,
     borderRadius: 18,
     borderWidth: 1,
     paddingHorizontal: 16,
-    alignSelf: 'center',
+    paddingVertical: 8,
+    flexShrink: 0,
   },
   filterChipText: {
     fontSize: 13,
+    flexShrink: 0,
   },
   resultsHeader: {
     paddingHorizontal: 20,
@@ -279,7 +351,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 40,
+    paddingHorizontal: 16,
     paddingBottom: 100,
   },
   noResultsTitle: {

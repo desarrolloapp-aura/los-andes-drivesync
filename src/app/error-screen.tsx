@@ -28,7 +28,7 @@ export default function ErrorScreen() {
       <ScrollView contentContainerStyle={styles.content}>
 
         {/* Estado del Sistema */}
-        <Text style={[styles.groupTitle, { color: colors.text }]}>Estado del sistema</Text>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.groupTitle, { color: colors.text }]}>Estado del sistema</Text>
         <View style={styles.statusRow}>
           {/* Batería */}
           <View style={[styles.statusCard, { backgroundColor: colors.card, borderColor: colors.outline + '25' }]}>
@@ -37,8 +37,8 @@ export default function ErrorScreen() {
               size={28}
               color={batteryLevel < 0.2 && !isCharging ? colors.error : colors.primary}
             />
-            <Text style={[styles.statusValue, { color: colors.text }]}>{Math.floor(batteryLevel * 100)}%</Text>
-            <Text style={[styles.statusLabel, { color: colors.textSecondary }]}>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.statusValue, { color: colors.text }]}>{Math.floor(batteryLevel * 100)}%</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.statusLabel, { color: colors.textSecondary }]}>
               {isCharging ? 'Cargando' : batteryLevel < 0.2 ? '¡Batería baja!' : 'Batería OK'}
             </Text>
           </View>
@@ -50,8 +50,8 @@ export default function ErrorScreen() {
               size={28}
               color={isConnected ? colors.secondary : colors.error}
             />
-            <Text style={[styles.statusValue, { color: colors.text }]}>{isConnected ? 'Online' : 'Offline'}</Text>
-            <Text style={[styles.statusLabel, { color: colors.textSecondary }]}>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.statusValue, { color: colors.text }]}>{isConnected ? 'Online' : 'Offline'}</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.statusLabel, { color: colors.textSecondary }]}>
               {isConnected ? 'Conexión activa' : 'Sin internet'}
             </Text>
           </View>
@@ -63,27 +63,27 @@ export default function ErrorScreen() {
               size={28}
               color={isSyncing ? colors.primary : colors.secondary}
             />
-            <Text style={[styles.statusValue, { color: colors.text }]}>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.statusValue, { color: colors.text }]}>
               {isSyncing ? `${Math.round(syncProgress * 100)}%` : '—'}
             </Text>
-            <Text style={[styles.statusLabel, { color: colors.textSecondary }]}>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.statusLabel, { color: colors.textSecondary }]}>
               {isSyncing ? 'Sincronizando' : 'Al día'}
             </Text>
           </View>
         </View>
 
         {/* Conflicto activo */}
-        <Text style={[styles.groupTitle, { color: colors.text, marginTop: 20 }]}>Conflicto activo</Text>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.groupTitle, { color: colors.text, marginTop: 20 }]}>Conflicto activo</Text>
         <View style={[styles.errorCard, { backgroundColor: colors.card, borderColor: colors.error + '30' }]}>
           <CustomIcon name="error" size={44} color={colors.error} />
-          <Text style={[styles.errorTitle, { color: colors.text }]}>Conflicto de Sincronización</Text>
-          <Text style={[styles.errorDesc, { color: colors.textSecondary }]}>
+          <Text maxFontSizeMultiplier={1.4} style={[styles.errorTitle, { color: colors.text }]}>Conflicto de Sincronización</Text>
+          <Text maxFontSizeMultiplier={1.4} style={[styles.errorDesc, { color: colors.textSecondary }]}>
             No se pudo descargar "Presentacion Proyectos 2024 Q1.pdf" porque ya existe una versión local modificada recientemente.
           </Text>
         </View>
 
         {/* ¿Cómo resolverlo? */}
-        <Text style={[styles.groupTitle, { color: colors.text, marginTop: 20 }]}>¿Cómo deseas resolverlo?</Text>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.groupTitle, { color: colors.text, marginTop: 20 }]}>¿Cómo deseas resolverlo?</Text>
         <View style={styles.optionsContainer}>
           <TouchableOpacity
             style={[styles.optionBtn, { backgroundColor: colors.card, borderColor: colors.outline + '30' }]}
@@ -91,8 +91,8 @@ export default function ErrorScreen() {
           >
             <CustomIcon name="download" size={22} color={colors.primary} />
             <View style={styles.optionTextContainer}>
-              <Text style={[styles.optionTitle, { color: colors.text }]}>Usar versión de la Nube</Text>
-              <Text style={[styles.optionDesc, { color: colors.textSecondary }]}>Sobrescribe tu copia local con la versión de Google Drive.</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.optionTitle, { color: colors.text }]}>Usar versión de la Nube</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.optionDesc, { color: colors.textSecondary }]}>Sobrescribe tu copia local con la versión de Google Drive.</Text>
             </View>
           </TouchableOpacity>
 
@@ -102,8 +102,8 @@ export default function ErrorScreen() {
           >
             <CustomIcon name="check_circle" size={22} color={colors.secondary} />
             <View style={styles.optionTextContainer}>
-              <Text style={[styles.optionTitle, { color: colors.text }]}>Mantener copia Local</Text>
-              <Text style={[styles.optionDesc, { color: colors.textSecondary }]}>Conserva tu archivo y salta esta descarga de Drive.</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.optionTitle, { color: colors.text }]}>Mantener copia Local</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.optionDesc, { color: colors.textSecondary }]}>Conserva tu archivo y salta esta descarga de Drive.</Text>
             </View>
           </TouchableOpacity>
 
@@ -113,8 +113,8 @@ export default function ErrorScreen() {
           >
             <CustomIcon name="file_copy" size={22} color={colors.textSecondary} />
             <View style={styles.optionTextContainer}>
-              <Text style={[styles.optionTitle, { color: colors.text }]}>Conservar ambas versiones</Text>
-              <Text style={[styles.optionDesc, { color: colors.textSecondary }]}>Renombra el archivo local y descarga la versión de Drive.</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.optionTitle, { color: colors.text }]}>Conservar ambas versiones</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.optionDesc, { color: colors.textSecondary }]}>Renombra el archivo local y descarga la versión de Drive.</Text>
             </View>
           </TouchableOpacity>
         </View>

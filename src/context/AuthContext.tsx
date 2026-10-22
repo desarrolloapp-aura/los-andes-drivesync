@@ -1,11 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Alert } from 'react-native';
-import * as Google from 'expo-auth-session/providers/google';
-import * as WebBrowser from 'expo-web-browser';
-
-// Completa la sesión web en algunas plataformas
-WebBrowser.maybeCompleteAuthSession();
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 interface User {
   id: string;
@@ -20,46 +16,50 @@ interface AuthContextType {
   promptAsync: () => void;
   logout: () => Promise<void>;
   isLoading: boolean;
+  getFreshToken: () => Promise<string | null>;
 }
 
 const AuthContext = createContext<AuthContextType>({} as AuthContextType);
+
+const WEB_CLIENT_ID = '1018432977109-2alvtrvllbtr8j708caq5il4fln50ccf.apps.googleusercontent.com';
+
+let tokensPromise: Promise<any> | null = null;
+const safeGetTokens = () => {
+  if (!tokensPromise) {
+    tokensPromise = GoogleSignin.getTokens().finally(() => {
+      tokensPromise = null;
+    });
+  }
+  return tokensPromise;
+};
+
+GoogleSignin.configure({
+  webClientId: WEB_CLIENT_ID,
+  scopes: ['profile', 'email', 'https://www.googleapis.com/auth/drive.readonly'],
+});
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Reemplaza estos valores con tus verdaderos Client IDs de Google Cloud Console.
-  // IMPORTANTE: Para que funcione en Android (APK) debes usar tu androidClientId.
-  const [request, response, promptAsync] = Google.useAuthRequest({
-    androidClientId: '831941318412-s75bfrlrgsr76qsbbc2e3fe16kv42kop.apps.googleusercontent.com',
-    iosClientId: '831941318412-s75bfrlrgsr76qsbbc2e3fe16kv42kop.apps.googleusercontent.com',
-    webClientId: '831941318412-s75bfrlrgsr76qsbbc2e3fe16kv42kop.apps.googleusercontent.com',
-  });
-
   useEffect(() => {
     loadStoredSession();
   }, []);
 
-  // Manejar la respuesta de Google
-  useEffect(() => {
-    if (response?.type === 'success') {
-      const { authentication } = response;
-      if (authentication?.accessToken) {
-        fetchUserInfo(authentication.accessToken);
-      }
-    } else if (response?.type === 'error') {
-      Alert.alert('Autenticación Fallida', 'No se pudo iniciar sesión con Google.');
-    }
-  }, [response]);
-
   const loadStoredSession = async () => {
     try {
       const storedUser = await AsyncStorage.getItem('@auth_user');
-      const storedToken = await AsyncStorage.getItem('@auth_token');
-      if (storedUser && storedToken) {
+      if (storedUser) {
+        // Fix Point 3: Silently refresh token on app startup instead of loading potentially stale token
+        const freshToken = await getFreshToken();
         setUser(JSON.parse(storedUser));
-        setAccessToken(storedToken);
+        if (!freshToken) {
+          // If silent refresh completely failed (e.g. revoked), we can optionally clear it,
+          // but let's just keep the user logged in and let startSync throw the error cleanly.
+          const storedToken = await AsyncStorage.getItem('@auth_token');
+          setAccessToken(storedToken);
+        }
       }
     } catch (e) {
       console.error('Error loading session', e);
@@ -68,59 +68,86 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const fetchUserInfo = async (token: string) => {
+  const login = async () => {
     try {
       setIsLoading(true);
-      const res = await fetch('https://www.googleapis.com/userinfo/v2/me', {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      const data = await res.json();
-      
-      // Filtro de Dominio
-      if (!data.email || !data.email.endsWith('@aura.cl')) {
-        Alert.alert(
-          'Acceso Denegado', 
-          'Solo se permiten cuentas de la organización (@aura.cl).'
-        );
+      await GoogleSignin.hasPlayServices();
+      const response = await GoogleSignin.signIn();
+
+      if (response.type !== 'success') {
         setIsLoading(false);
         return;
       }
 
+      const tokens = await safeGetTokens();
+      if (!tokens || !tokens.accessToken) {
+        throw new Error('Google no devolvió un token de acceso válido. Por favor intenta de nuevo.');
+      }
+      const { user: googleUser } = response.data;
+
+      // El filtro de dominio ahora se maneja desde Google Cloud Console
+
       const loggedUser: User = {
-        id: data.id,
-        name: data.name,
-        email: data.email,
-        picture: data.picture,
+        id: googleUser.id,
+        name: googleUser.name || 'Usuario',
+        email: googleUser.email,
+        picture: googleUser.photo || '',
       };
 
       setUser(loggedUser);
-      setAccessToken(token);
+      setAccessToken(tokens.accessToken);
       await AsyncStorage.setItem('@auth_user', JSON.stringify(loggedUser));
-      await AsyncStorage.setItem('@auth_token', token);
-    } catch (error) {
-      Alert.alert('Error', 'Hubo un problema verificando tu cuenta.');
+      await AsyncStorage.setItem('@auth_token', tokens.accessToken);
+    } catch (error: any) {
+      console.error('Login Error:', error);
+      Alert.alert('Error de Inicio de Sesión', String(error?.message || error));
+      await GoogleSignin.signOut().catch(() => { });
     } finally {
       setIsLoading(false);
     }
   };
 
-  const login = () => {
-    if (request) {
-      promptAsync();
-    } else {
-      Alert.alert('Cargando', 'El sistema de Google está inicializando. Intenta de nuevo en unos segundos.');
-    }
-  };
-
   const logout = async () => {
+    try {
+      await GoogleSignin.signOut();
+    } catch (error) {
+      console.error('Logout error', error);
+    }
     setAccessToken(null);
     setUser(null);
     await AsyncStorage.removeItem('@auth_user');
     await AsyncStorage.removeItem('@auth_token');
   };
 
+  const getFreshToken = async (): Promise<string | null> => {
+    try {
+      const tokens = await safeGetTokens();
+      if (tokens && tokens.accessToken) {
+        setAccessToken(tokens.accessToken);
+        await AsyncStorage.setItem('@auth_token', tokens.accessToken);
+        return tokens.accessToken;
+      }
+    } catch (error) {
+      try {
+        const response = await GoogleSignin.signInSilently();
+        if (response.type === 'success') {
+          const tokens = await safeGetTokens();
+          if (tokens && tokens.accessToken) {
+            setAccessToken(tokens.accessToken);
+            await AsyncStorage.setItem('@auth_token', tokens.accessToken);
+            return tokens.accessToken;
+          }
+        }
+      } catch (silentError: any) {
+        console.error('No se pudo refrescar el token silenciosamente', silentError);
+        throw silentError;
+      }
+    }
+    throw new Error('AUTH_EXPIRED');
+  };
+
   return (
-    <AuthContext.Provider value={{ accessToken, user, promptAsync: login, logout, isLoading }}>
+    <AuthContext.Provider value={{ accessToken, user, promptAsync: login, logout, isLoading, getFreshToken }}>
       {children}
     </AuthContext.Provider>
   );

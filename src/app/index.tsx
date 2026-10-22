@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, ScrollView, ActivityIndicator, Alert, Linking, Animated, Image, Dimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import Svg, { Path } from 'react-native-svg';
@@ -7,6 +7,76 @@ import { CustomIcon } from '@/components/CustomIcon';
 import { useAuth } from '@/context/AuthContext';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const LoadingScreen = () => {
+  const states = [
+    "ESTABLECIENDO CONEXIÓN SEGURA",
+    "AUTENTICANDO ACTIVOS",
+    "OPTIMIZANDO EL ESPACIO DE TRABAJO",
+    "SINCRONIZACIÓN LISTA"
+  ];
+  const [loadingText, setLoadingText] = React.useState(states[0]);
+  const progressAnim = React.useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    let currentState = 0;
+    const interval = setInterval(() => {
+      if (currentState < states.length - 1) {
+        currentState++;
+        setLoadingText(states[currentState]);
+      } else {
+        clearInterval(interval);
+      }
+    }, 1400);
+
+    Animated.loop(
+      Animated.timing(progressAnim, {
+        toValue: 1,
+        duration: 2000,
+        useNativeDriver: true,
+      })
+    ).start();
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const translateX = progressAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [-60, 160]
+  });
+
+  return (
+    <View style={{ flex: 1, backgroundColor: '#f7f9fb', justifyContent: 'center', alignItems: 'center' }}>
+      <View style={{ alignItems: 'center', marginBottom: 60 }}>
+        <Image 
+          source={require('../../assets/images/aura-logo.png')} 
+          style={{ width: 250, height: 128, resizeMode: 'contain', marginBottom: 40 }}
+        />
+        <Text maxFontSizeMultiplier={1.4} style={{ color: '#45464d', fontSize: 16, textAlign: 'center', paddingHorizontal: 40, marginBottom: 24 }}>
+          Sincronización empresarial de alto rendimiento
+        </Text>
+
+        <View style={{ width: 160, height: 2, backgroundColor: '#c6c6cd', borderRadius: 1, overflow: 'hidden', marginBottom: 12 }}>
+          <Animated.View style={{ height: '100%', width: 53, backgroundColor: '#000000', transform: [{ translateX }] }} />
+        </View>
+
+        <Text maxFontSizeMultiplier={1.4} style={{ fontSize: 10, color: '#76777d', textTransform: 'uppercase', letterSpacing: 2 }}>
+          {loadingText}
+        </Text>
+      </View>
+
+      <View style={{ position: 'absolute', bottom: 80, alignItems: 'center' }}>
+        <Text maxFontSizeMultiplier={1.4} style={{ fontSize: 11, color: '#c6c6cd', textTransform: 'uppercase', marginBottom: 8 }}>
+          © 2026 Aura Ingeniería
+        </Text>
+        <Text maxFontSizeMultiplier={1.4} style={{ fontSize: 9, color: '#c6c6cd', textTransform: 'uppercase', letterSpacing: 1.5 }}>
+          Infraestructura de precisión diseñada por expertos
+        </Text>
+      </View>
+    </View>
+  );
+};
 
 export default function WelcomeScreen() {
   const router = useRouter();
@@ -15,53 +85,77 @@ export default function WelcomeScreen() {
   const colors = Colors[scheme];
   
   const { promptAsync, user, isLoading } = useAuth();
+  const [showSplash, setShowSplash] = React.useState(true);
 
   useEffect(() => {
-    if (user && !isLoading) {
-      router.replace('/sync-setup');
-    }
-  }, [user, isLoading]);
+    // Show premium splash for at least 4.5 seconds
+    const timer = setTimeout(() => {
+      setShowSplash(false);
+    }, 4500);
+    return () => clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    const checkSetupAndRoute = async () => {
+      if (user && !isLoading && !showSplash) {
+        try {
+          const saved = await AsyncStorage.getItem('@sync_folders');
+          if (saved && JSON.parse(saved).length > 0) {
+            router.replace('/(tabs)/home');
+          } else {
+            router.replace('/sync-setup');
+          }
+        } catch (e) {
+          router.replace('/sync-setup');
+        }
+      }
+    };
+    
+    checkSetupAndRoute();
+  }, [user, isLoading, showSplash]);
 
   const handleGoogleSignIn = () => {
     promptAsync();
   };
 
+  if (isLoading || showSplash) {
+    return <LoadingScreen />;
+  }
+
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <ScrollView contentContainerStyle={styles.scrollContainer}>
-        {/* Logo and Brand */}
+        {/* Branding Section */}
         <View style={styles.brandSection}>
-          <View style={[styles.logoContainer, { backgroundColor: colors.backgroundElement }]}>
-            <CustomIcon name="cloud_sync" size={60} color={colors.primary} />
-            <View style={styles.accentDot} />
-          </View>
-          <Text style={[styles.title, { color: colors.primary }]}>DriveSync</Text>
-          <Text style={[styles.subtitle, { color: colors.text }]}>Tu Drive, siempre contigo</Text>
+          <Image 
+            source={require('../../assets/images/aura-logo.png')} 
+            style={{ width: '90%', height: 140, resizeMode: 'contain', marginBottom: 10 }}
+          />
+          <Text maxFontSizeMultiplier={1.4} style={styles.subtitle}>Tu Drive, siempre contigo</Text>
         </View>
 
         {/* Feature Cards */}
         <View style={styles.featuresSection}>
           {/* Card 1 */}
-          <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.outline + '20' }]}>
-            <View style={[styles.iconWrapper, { backgroundColor: colors.primary + '10' }]}>
-              <CustomIcon name="sync" size={24} color={colors.primary} />
+          <View style={[styles.card, { backgroundColor: '#f3f4f5', borderColor: '#c2c6d5' }]}>
+            <View style={styles.iconWrapper}>
+              <CustomIcon name="sync" size={28} color="#2771df" />
             </View>
             <View style={styles.cardContent}>
-              <Text style={[styles.cardTitle, { color: colors.text }]}>Sincronización Total</Text>
-              <Text style={[styles.cardDescription, { color: colors.textSecondary }]}>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.cardTitle, { color: '#191c1d' }]}>Sincronización Total</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.cardDescription, { color: '#424753' }]}>
                 Tus archivos locales y la nube en perfecta armonía.
               </Text>
             </View>
           </View>
 
           {/* Card 2 */}
-          <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.outline + '20' }]}>
-            <View style={[styles.iconWrapper, { backgroundColor: colors.secondary + '10' }]}>
-              <CustomIcon name="security" size={24} color={colors.secondary} />
+          <View style={[styles.card, { backgroundColor: '#f3f4f5', borderColor: '#c2c6d5' }]}>
+            <View style={styles.iconWrapper}>
+              <CustomIcon name="security" size={28} color="#b51b15" />
             </View>
             <View style={styles.cardContent}>
-              <Text style={[styles.cardTitle, { color: colors.text }]}>Seguridad Google</Text>
-              <Text style={[styles.cardDescription, { color: colors.textSecondary }]}>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.cardTitle, { color: '#191c1d' }]}>Seguridad Google</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.cardDescription, { color: '#424753' }]}>
                 Protección de grado empresarial para tus datos.
               </Text>
             </View>
@@ -71,7 +165,7 @@ export default function WelcomeScreen() {
         {/* Interaction Section */}
         <View style={styles.buttonSection}>
           <TouchableOpacity 
-            style={[styles.googleButton, { backgroundColor: colors.primary, opacity: isLoading ? 0.7 : 1 }]} 
+            style={[styles.googleButton, { backgroundColor: '#2771df', opacity: isLoading ? 0.7 : 1 }]} 
             onPress={handleGoogleSignIn}
             disabled={isLoading}
           >
@@ -87,14 +181,24 @@ export default function WelcomeScreen() {
                 </Svg>
               </View>
             )}
-            <Text style={styles.googleButtonText}>
+            <Text maxFontSizeMultiplier={1.4} style={styles.googleButtonText}>
               {isLoading ? 'Verificando...' : 'Iniciar sesión con Google'}
             </Text>
           </TouchableOpacity>
-          <Text style={[styles.termsText, { color: colors.textSecondary }]}>
+          <Text maxFontSizeMultiplier={1.4} style={[styles.termsText, { color: colors.textSecondary }]}>
             Al continuar, aceptas nuestros{' '}
-            <Text style={{ color: colors.primary }}>Términos de Servicio</Text> y{' '}
-            <Text style={{ color: colors.primary }}>Privacidad</Text>.
+            <Text maxFontSizeMultiplier={1.4} 
+              style={{ color: colors.primary }} 
+              onPress={() => Linking.openURL('https://aura-drivesync-legal.netlify.app/').catch(() => Alert.alert('Error', 'No se pudo abrir el enlace.'))}
+            >
+              Términos de Servicio
+            </Text> y{' '}
+            <Text maxFontSizeMultiplier={1.4} 
+              style={{ color: colors.primary }} 
+              onPress={() => Linking.openURL('https://aura-drivesync-legal.netlify.app/').catch(() => Alert.alert('Error', 'No se pudo abrir el enlace.'))}
+            >
+              Privacidad
+            </Text>.
           </Text>
         </View>
       </ScrollView>
@@ -102,11 +206,21 @@ export default function WelcomeScreen() {
       {/* Footer */}
       <View style={styles.footer}>
         <View style={styles.footerLinks}>
-          <Text style={[styles.footerLink, { color: colors.textSecondary }]}>Ayuda</Text>
-          <Text style={[styles.footerLink, { color: colors.textSecondary }]}>Privacidad</Text>
-          <Text style={[styles.footerLink, { color: colors.textSecondary }]}>Términos</Text>
+          <Text maxFontSizeMultiplier={1.4} style={[styles.footerLink, { color: colors.textSecondary }]}>Ayuda</Text>
+          <Text maxFontSizeMultiplier={1.4} 
+            style={[styles.footerLink, { color: colors.textSecondary }]}
+            onPress={() => Linking.openURL('https://aura-drivesync-legal.netlify.app/').catch(() => {})}
+          >
+            Privacidad
+          </Text>
+          <Text maxFontSizeMultiplier={1.4} 
+            style={[styles.footerLink, { color: colors.textSecondary }]}
+            onPress={() => Linking.openURL('https://aura-drivesync-legal.netlify.app/').catch(() => {})}
+          >
+            Términos
+          </Text>
         </View>
-        <Text style={[styles.copyright, { color: colors.outline }]}>© 2026 DriveSync by Google Productivity</Text>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.copyright, { color: colors.outline }]}>© 2026 Aura DriveSync by Google Productivity</Text>
       </View>
     </SafeAreaView>
   );
@@ -122,46 +236,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 24,
     paddingVertical: 40,
+    backgroundColor: '#f8f9fa',
   },
   brandSection: {
     alignItems: 'center',
     marginBottom: 40,
-  },
-  logoContainer: {
-    width: 100,
-    height: 100,
-    borderRadius: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
-    position: 'relative',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 2,
-    marginBottom: 20,
-  },
-  accentDot: {
-    position: 'absolute',
-    top: -4,
-    right: -4,
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: '#86f898',
-    opacity: 0.8,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    fontFamily: 'sans-serif-medium',
-    marginBottom: 8,
+    width: Dimensions.get('window').width,
+    marginLeft: -24, // pull back the padding to allow full edge-to-edge
   },
   subtitle: {
-    fontSize: 22,
-    fontWeight: '500',
+    fontSize: 28,
+    color: '#424753',
+    fontWeight: '400',
     textAlign: 'center',
-    opacity: 0.8,
   },
   featuresSection: {
     width: '100%',
@@ -171,16 +258,11 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     padding: 16,
-    borderRadius: 16,
+    borderRadius: 12,
     borderWidth: 1,
     alignItems: 'flex-start',
   },
   iconWrapper: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
     marginRight: 16,
   },
   cardContent: {
@@ -188,7 +270,7 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: '600',
     marginBottom: 4,
   },
   cardDescription: {

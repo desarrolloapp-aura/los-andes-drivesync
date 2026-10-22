@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert
+  View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert, Linking
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -9,6 +9,9 @@ import { Colors } from '@/constants/theme';
 import { useColorScheme } from 'react-native';
 import { useAuth } from '@/context/AuthContext';
 import { useSync } from '@/context/SyncContext';
+import { useTour } from '@/context/TourContext';
+import { TourOverlay } from '@/components/TourOverlay';
+import { Dimensions } from 'react-native';
 
 export default function SettingsScreen() {
   const router = useRouter();
@@ -16,12 +19,11 @@ export default function SettingsScreen() {
   const scheme = colorScheme === 'dark' ? 'dark' : 'light';
   const colors = Colors[scheme];
   const { user, logout } = useAuth();
+  const { currentStep, nextStep, skipTour } = useTour();
 
-  const { localFiles, batteryLevel, isCharging, isConnected } = useSync();
+  const { localFiles, batteryLevel, isCharging, isConnected, backgroundSync, setBackgroundSync, onlyWifi, setOnlyWifi, clearSync } = useSync();
   const storageUsedBytes = localFiles.reduce((acc, f) => acc + f.size, 0);
   const storageUsedMB = (storageUsedBytes / (1024 * 1024)).toFixed(1);
-  const [onlyWifi, setOnlyWifi] = useState(true);
-  const [backgroundSync, setBackgroundSync] = useState(false);
 
   const handleLogout = () => {
     Alert.alert(
@@ -33,6 +35,7 @@ export default function SettingsScreen() {
           text: 'Cerrar sesión',
           style: 'destructive',
           onPress: async () => {
+            await clearSync();
             await logout();
             router.replace('/');
           }
@@ -51,12 +54,9 @@ export default function SettingsScreen() {
             <CustomIcon name="person" size={32} color={colors.primary} />
           </View>
           <View style={styles.profileInfo}>
-            <Text style={[styles.profileName, { color: colors.text }]}>{user?.name || 'Usuario Aura'}</Text>
-            <Text style={[styles.profileEmail, { color: colors.textSecondary }]}>{user?.email || 'usuario@aura.cl'}</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.profileName, { color: colors.text }]}>{user?.name || 'Usuario Aura'}</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.profileEmail, { color: colors.textSecondary }]}>{user?.email || 'usuario@aura.cl'}</Text>
           </View>
-          <TouchableOpacity style={[styles.manageBtn, { backgroundColor: colors.secondary + '20' }]}>
-            <Text style={[styles.manageBtnText, { color: colors.secondary }]}>Gestionar</Text>
-          </TouchableOpacity>
         </View>
 
         {/* Status Cards - Real data */}
@@ -68,35 +68,35 @@ export default function SettingsScreen() {
               size={26}
               color={batteryLevel < 0.2 && !isCharging ? colors.error : colors.primary}
             />
-            <Text style={[styles.statusValue, { color: colors.text }]}>{Math.floor(batteryLevel * 100)}%</Text>
-            <Text style={[styles.statusLabel, { color: colors.textSecondary }]}>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.statusValue, { color: colors.text }]}>{Math.floor(batteryLevel * 100)}%</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.statusLabel, { color: colors.textSecondary }]}>
               {isCharging ? 'Cargando' : batteryLevel < 0.2 ? '¡Baja!' : 'Batería'}
             </Text>
           </View>
           {/* Conexión */}
           <View style={[styles.statusCard, { backgroundColor: colors.card, borderColor: colors.outline + '25' }]}>
             <CustomIcon name={isConnected ? 'wifi' : 'wifi_off'} size={26} color={isConnected ? colors.secondary : colors.error} />
-            <Text style={[styles.statusValue, { color: colors.text }]}>{isConnected ? 'Online' : 'Offline'}</Text>
-            <Text style={[styles.statusLabel, { color: colors.textSecondary }]}>Conexión</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.statusValue, { color: colors.text }]}>{isConnected ? 'Online' : 'Offline'}</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.statusLabel, { color: colors.textSecondary }]}>Conexión</Text>
           </View>
           {/* Local Storage */}
           <View style={[styles.statusCard, { backgroundColor: colors.card, borderColor: colors.outline + '25' }]}>
             <CustomIcon name="folder" size={26} color={colors.primary} />
-            <Text style={[styles.statusValue, { color: colors.text }]}>{storageUsedMB} MB</Text>
-            <Text style={[styles.statusLabel, { color: colors.textSecondary }]}>Local</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.statusValue, { color: colors.text }]}>{storageUsedMB} MB</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.statusLabel, { color: colors.textSecondary }]}>Local</Text>
           </View>
         </View>
 
         {/* Network Settings */}
-        <Text style={[styles.groupTitle, { color: colors.primary }]}>Preferencias de red</Text>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.groupTitle, { color: colors.primary }]}>Preferencias de red</Text>
         <View style={[styles.settingsGroup, { backgroundColor: colors.card, borderColor: colors.outline + '25' }]}>
           <View style={styles.settingRow}>
             <View style={[styles.settingIcon, { backgroundColor: colors.primary + '10' }]}>
               <CustomIcon name="wifi" size={20} color={colors.primary} />
             </View>
             <View style={styles.settingText}>
-              <Text style={[styles.settingTitle, { color: colors.text }]}>Solo Wi-Fi</Text>
-              <Text style={[styles.settingDesc, { color: colors.textSecondary }]}>No usar datos móviles para sincronizar</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingTitle, { color: colors.text }]}>Solo Wi-Fi</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingDesc, { color: colors.textSecondary }]}>No usar datos móviles para sincronizar</Text>
             </View>
             <Switch
               value={onlyWifi}
@@ -113,8 +113,8 @@ export default function SettingsScreen() {
               <CustomIcon name="sync" size={20} color={colors.primary} />
             </View>
             <View style={styles.settingText}>
-              <Text style={[styles.settingTitle, { color: colors.text }]}>Sincronización en segundo plano</Text>
-              <Text style={[styles.settingDesc, { color: colors.textSecondary }]}>Mantener archivos al día siempre</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingTitle, { color: colors.text }]}>Sincronización en segundo plano</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingDesc, { color: colors.textSecondary }]}>Mantener archivos al día siempre</Text>
             </View>
             <Switch
               value={backgroundSync}
@@ -126,56 +126,62 @@ export default function SettingsScreen() {
         </View>
 
         {/* General Settings */}
-        <Text style={[styles.groupTitle, { color: colors.primary }]}>General</Text>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.groupTitle, { color: colors.primary }]}>General</Text>
         <View style={[styles.settingsGroup, { backgroundColor: colors.card, borderColor: colors.outline + '25' }]}>
-          <TouchableOpacity style={styles.settingRow}>
-            <View style={[styles.settingIcon, { backgroundColor: colors.primary + '10' }]}>
-              <CustomIcon name="notifications" size={20} color={colors.primary} />
-            </View>
-            <View style={styles.settingText}>
-              <Text style={[styles.settingTitle, { color: colors.text }]}>Notificaciones</Text>
-              <Text style={[styles.settingDesc, { color: colors.textSecondary }]}>Alertas de errores y completados</Text>
-            </View>
-            <CustomIcon name="chevron_right" size={22} color={colors.outline} />
-          </TouchableOpacity>
-
-          <View style={[styles.divider, { backgroundColor: colors.outline + '20' }]} />
-
-          <TouchableOpacity style={styles.settingRow}>
+          <TouchableOpacity 
+            style={styles.settingRow}
+            onPress={() => {
+              Alert.alert('Elegir Tema', 'Selecciona el estilo de la aplicación', [
+                { 
+                  text: 'Claro', 
+                  onPress: () => {
+                    import('react-native').then(({ Appearance }) => Appearance.setColorScheme('light'));
+                  }
+                },
+                { 
+                  text: 'Oscuro', 
+                  onPress: () => {
+                    import('react-native').then(({ Appearance }) => Appearance.setColorScheme('dark'));
+                  }
+                },
+                { text: 'Cancelar', style: 'cancel' }
+              ]);
+            }}
+          >
             <View style={[styles.settingIcon, { backgroundColor: colors.primary + '10' }]}>
               <CustomIcon name="palette" size={20} color={colors.primary} />
             </View>
             <View style={styles.settingText}>
-              <Text style={[styles.settingTitle, { color: colors.text }]}>Tema</Text>
-              <Text style={[styles.settingDesc, { color: colors.textSecondary }]}>Seguir el sistema (Claro)</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingTitle, { color: colors.text }]}>Tema</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingDesc, { color: colors.textSecondary }]}>Selecciona Claro u Oscuro</Text>
             </View>
             <CustomIcon name="chevron_right" size={22} color={colors.outline} />
           </TouchableOpacity>
         </View>
 
         {/* Help & Support */}
-        <Text style={[styles.groupTitle, { color: colors.primary }]}>Ayuda y Soporte</Text>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.groupTitle, { color: colors.primary }]}>Ayuda y Soporte</Text>
         <View style={[styles.settingsGroup, { backgroundColor: colors.card, borderColor: colors.outline + '25' }]}>
-          <TouchableOpacity style={styles.settingRow}>
+          <TouchableOpacity style={styles.settingRow} onPress={() => router.push('/help-center')}>
             <View style={[styles.settingIcon, { backgroundColor: colors.primary + '10' }]}>
               <CustomIcon name="help" size={20} color={colors.primary} />
             </View>
             <View style={styles.settingText}>
-              <Text style={[styles.settingTitle, { color: colors.text }]}>Centro de ayuda</Text>
-              <Text style={[styles.settingDesc, { color: colors.textSecondary }]}>Preguntas frecuentes y tutoriales</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingTitle, { color: colors.text }]}>Centro de ayuda</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingDesc, { color: colors.textSecondary }]}>Preguntas frecuentes y soporte</Text>
             </View>
             <CustomIcon name="chevron_right" size={22} color={colors.outline} />
           </TouchableOpacity>
 
           <View style={[styles.divider, { backgroundColor: colors.outline + '20' }]} />
 
-          <TouchableOpacity style={styles.settingRow}>
+          <TouchableOpacity style={styles.settingRow} onPress={() => Alert.alert('Próximamente', 'La función de enviar comentarios está en implementación. ¡Gracias por tu paciencia!')}>
             <View style={[styles.settingIcon, { backgroundColor: colors.primary + '10' }]}>
               <CustomIcon name="feedback" size={20} color={colors.primary} />
             </View>
             <View style={styles.settingText}>
-              <Text style={[styles.settingTitle, { color: colors.text }]}>Enviar comentarios</Text>
-              <Text style={[styles.settingDesc, { color: colors.textSecondary }]}>Ayúdanos a mejorar DriveSync</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingTitle, { color: colors.text }]}>Enviar comentarios</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.settingDesc, { color: colors.textSecondary }]}>Ayúdanos a mejorar Aura DriveSync</Text>
             </View>
             <CustomIcon name="chevron_right" size={22} color={colors.outline} />
           </TouchableOpacity>
@@ -187,12 +193,63 @@ export default function SettingsScreen() {
           onPress={handleLogout}
         >
           <CustomIcon name="logout" size={20} color={colors.error} />
-          <Text style={[styles.logoutText, { color: colors.error }]}>Cerrar sesión</Text>
+          <Text maxFontSizeMultiplier={1.4} style={[styles.logoutText, { color: colors.error }]}>Cerrar sesión</Text>
         </TouchableOpacity>
 
-        <Text style={[styles.version, { color: colors.outline }]}>DriveSync v1.0.0-dev</Text>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.version, { color: colors.outline }]}>Aura DriveSync v1.0.0-dev</Text>
 
       </ScrollView>
+
+      {currentStep === 5 && (
+        <TourOverlay
+          step={5}
+          totalSteps={6}
+          title="Configuración Personalizada"
+          description="Gestiona tu almacenamiento, preferencias de red, sincronización automática y temas."
+          iconName="settings"
+          onNext={nextStep}
+          onSkip={skipTour}
+          bottomOffset={160}
+          pointerDirection="down"
+          holeRect={{
+            top: Dimensions.get('window').height - 100,
+            left: Dimensions.get('window').width * 0.75,
+            width: Dimensions.get('window').width / 4,
+            height: 60,
+            borderRadius: 30
+          }}
+        />
+      )}
+
+      {currentStep === 6 && (
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(46, 49, 50, 0.4)', justifyContent: 'center', alignItems: 'center', padding: 16, zIndex: 100 }]}>
+          <View style={{ backgroundColor: colors.card, width: '100%', maxWidth: 400, borderRadius: 24, padding: 32, alignItems: 'center', shadowColor: '#000', shadowOffset: {width: 0, height: 10}, shadowOpacity: 0.1, shadowRadius: 20, elevation: 10 }}>
+            
+            <View style={{ width: 80, height: 80, borderRadius: 40, backgroundColor: colors.secondary + '20', justifyContent: 'center', alignItems: 'center', marginBottom: 24 }}>
+              <CustomIcon name="celebration" size={40} color={colors.secondary} />
+            </View>
+
+            <View style={{ backgroundColor: colors.primary + '15', paddingHorizontal: 12, paddingVertical: 4, borderRadius: 16, marginBottom: 16 }}>
+              <Text maxFontSizeMultiplier={1.4} style={{ color: colors.primary, fontSize: 12, fontWeight: '600', textTransform: 'uppercase' }}>Paso 6 de 6</Text>
+            </View>
+
+            <Text maxFontSizeMultiplier={1.4} style={{ fontSize: 28, fontWeight: 'bold', color: colors.text, marginBottom: 12 }}>¡Todo listo!</Text>
+            
+            <Text maxFontSizeMultiplier={1.4} style={{ fontSize: 16, color: colors.textSecondary, textAlign: 'center', marginBottom: 32, lineHeight: 24 }}>
+              Ya puedes empezar a trabajar con tus archivos de forma segura y sincronizada. ¡Disfruta de Aura DriveSync!
+            </Text>
+
+            <TouchableOpacity 
+              style={{ width: '100%', height: 56, backgroundColor: colors.primary, borderRadius: 28, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 12 }}
+              onPress={skipTour}
+            >
+              <Text maxFontSizeMultiplier={1.4} style={{ color: '#fff', fontSize: 18, fontWeight: '600' }}>Empezar ahora</Text>
+              <CustomIcon name="arrow_forward" size={24} color="#fff" />
+            </TouchableOpacity>
+
+          </View>
+        </View>
+      )}
     </SafeAreaView>
   );
 }
@@ -201,7 +258,7 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   scrollContent: {
     padding: 16,
-    paddingBottom: 100,
+    paddingBottom: 160,
     gap: 12,
   },
   profileCard: {

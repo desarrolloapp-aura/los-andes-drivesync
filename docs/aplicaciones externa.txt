@@ -1,0 +1,7 @@
+firebase
+qr.io
+stitch
+netlify
+search Google
+console Google
+vercel

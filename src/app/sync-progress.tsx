@@ -13,16 +13,10 @@ export default function SyncProgressScreen() {
   const scheme = colorScheme === 'dark' ? 'dark' : 'light';
   const colors = Colors[scheme];
 
-  const { isSyncing, syncProgress, currentSyncFile, localFiles } = useSync();
+  const { isSyncing, syncProgress, currentSyncFile, localFiles, syncQueue } = useSync();
 
-  // Mock sync queue based on our files list
-  const queueFiles = [
-    { name: 'Presentacion Proyectos 2024 Q1.pdf', size: '120 KB', path: 'Trabajo/' },
-    { name: 'Plano_Maestro_Proyectos_2024.jpg', size: '450 KB', path: 'Arquitectura/Revisiones/' },
-    { name: 'Notas_Reunion_Proyectos.txt', size: '15 KB', path: 'Documentos/' },
-    { name: 'Video_Demostracion_Sync.mp4', size: '8.5 MB', path: 'Videos/' },
-    { name: 'Configuracion_Inicial.txt', size: '5 KB', path: '' }
-  ];
+  // Use the real queue exposed from SyncContext
+  const queueFiles = syncQueue;
 
   // Determine the status of each file in the queue
   const getFileStatus = (fileName: string, index: number) => {
@@ -45,7 +39,7 @@ export default function SyncProgressScreen() {
         <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
           <CustomIcon name="arrow_back" size={24} color={colors.primary} />
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: colors.text }]}>Cola de Descarga</Text>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.headerTitle, { color: colors.text }]}>Cola de Descarga</Text>
         <View style={{ width: 40 }} />
       </View>
 
@@ -55,21 +49,21 @@ export default function SyncProgressScreen() {
           {isSyncing ? (
             <View style={styles.syncingHeader}>
               <ActivityIndicator size="large" color={colors.primary} style={{ marginBottom: 12 }} />
-              <Text style={[styles.statusTitle, { color: colors.text }]}>Sincronización en curso</Text>
-              <Text style={[styles.statusDesc, { color: colors.textSecondary }]}>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.statusTitle, { color: colors.text }]}>Sincronización en curso</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.statusDesc, { color: colors.textSecondary }]}>
                 Descargando archivos desde Google Drive a tu carpeta local.
               </Text>
               <View style={[styles.progressBarBg, { backgroundColor: colors.outline + '20' }]}>
                 <View style={[styles.progressBarFill, { width: `${syncProgress}%`, backgroundColor: colors.primary }]} />
               </View>
-              <Text style={[styles.percentText, { color: colors.primary }]}>{syncProgress}% Completado</Text>
-              <Text style={[styles.speedText, { color: colors.textSecondary }]}>Velocidad estimada: 2.1 MB/s</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.percentText, { color: colors.primary }]}>{syncProgress}% Completado</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.speedText, { color: colors.textSecondary }]}>Velocidad estimada: 2.1 MB/s</Text>
             </View>
           ) : (
             <View style={styles.idleHeader}>
               <CustomIcon name="check" size={48} color={colors.secondary} style={{ marginBottom: 12 }} />
-              <Text style={[styles.statusTitle, { color: colors.text }]}>Sincronización al día</Text>
-              <Text style={[styles.statusDesc, { color: colors.textSecondary }]}>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.statusTitle, { color: colors.text }]}>Sincronización al día</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.statusDesc, { color: colors.textSecondary }]}>
                 Todos los archivos están descargados físicamente y listos para uso offline.
               </Text>
             </View>
@@ -77,7 +71,7 @@ export default function SyncProgressScreen() {
         </View>
 
         {/* Queue List */}
-        <Text style={[styles.sectionTitle, { color: colors.text }]}>Lista de archivos (Drive → Local)</Text>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.sectionTitle, { color: colors.text }]}>Lista de archivos (Drive → Local)</Text>
         <View style={styles.queueContainer}>
           {queueFiles.map((file, idx) => {
             const status = getFileStatus(file.name, idx);
@@ -115,11 +109,11 @@ export default function SyncProgressScreen() {
                     <CustomIcon name={statusIcon} size={20} color={statusColor} />
                   </View>
                   <View style={styles.fileDetails}>
-                    <Text style={[styles.fileName, { color: colors.text }]} numberOfLines={1}>
+                    <Text maxFontSizeMultiplier={1.4} style={[styles.fileName, { color: colors.text }]} numberOfLines={1}>
                       {file.name}
                     </Text>
-                    <Text style={[styles.fileMeta, { color: colors.textSecondary }]}>
-                      Ruta: /{file.path} • {file.size}
+                    <Text maxFontSizeMultiplier={1.4} style={[styles.fileMeta, { color: colors.textSecondary }]}>
+                      Ruta: /{file.targetPath} • {file.size}
                     </Text>
                   </View>
                 </View>
@@ -128,7 +122,7 @@ export default function SyncProgressScreen() {
                     <ActivityIndicator size="small" color={colors.primary} />
                   )}
                   {status !== 'downloading' && (
-                    <Text style={[styles.statusLabel, { color: statusColor }]}>{statusText}</Text>
+                    <Text maxFontSizeMultiplier={1.4} style={[styles.statusLabel, { color: statusColor }]}>{statusText}</Text>
                   )}
                 </View>
               </View>

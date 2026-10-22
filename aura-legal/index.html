@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Términos y Privacidad | Aura DriveSync</title>
+    <meta name="google-site-verification" content="KQVmMyQbbogqpeZDyWZD5qRlWuZ5IKOwOdYB6B5knIA" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#0058be",
+                        "surface-container": "#e5eeff",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "surface-container-low": "#eff4ff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#d3e4fe",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "on-secondary-fixed": "#001a42",
+                        "on-primary-fixed": "#131b2e",
+                        "primary": "#000000",
+                        "on-tertiary-container": "#98805d",
+                        "surface-tint": "#565e74",
+                        "primary-container": "#131b2e",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "on-background": "#0b1c30",
+                        "inverse-primary": "#bec6e0",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-secondary-container": "#fefcff",
+                        "tertiary-container": "#271901",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "background": "#f8f9ff",
+                        "outline": "#76777d",
+                        "on-surface": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary": "#000000",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#271901",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#7c839b",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#2170e4",
+                        "tertiary-fixed": "#fcdeb5",
+                        "primary-fixed": "#dae2fd",
+                        "on-surface-variant": "#45464d",
+                        "outline-variant": "#c6c6cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "margin-desktop": "40px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "xl": "48px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-md": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .sidebar-link.active {
+            color: #0058be;
+            font-weight: 700;
+            border-left-color: #0058be;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body-md">
+    <!-- TopNavBar -->
+    <nav
+        class="bg-surface dark:bg-surface w-full top-0 sticky z-50 border-b border-outline-variant dark:border-outline-variant">
+        <div
+            class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-md max-w-[1440px] mx-auto">
+            <div class="flex items-center gap-2">
+                <img src="screen.png" alt="Aura Ingeniería DriveSync Logo" class="h-10 w-auto" />
+            </div>
+        </div>
+    </nav>
+    <main
+        class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop py-xl min-h-screen flex flex-col md:flex-row gap-xl">
+        <!-- Sidebar Navigation -->
+        <aside
+            class="hidden md:block w-64 flex-shrink-0 sticky top-[120px] h-fit overflow-y-auto max-h-[80vh] pb-8 custom-scrollbar">
+            <h2 class="font-label-sm text-label-sm uppercase tracking-widest text-outline mb-lg">Términos y Políticas de
+                Privacidad</h2>
+            <ul class="space-y-md">
+                <li>
+                    <a class="sidebar-link block pl-md border-l-2 border-outline-variant font-body-md text-on-surface-variant hover:text-secondary transition-colors py-xs"
+                        href="#responsable">1. Identificación del Responsable</a>
+                </li>
+                <li>
+                    <a class="sidebar-link block pl-md border-l-2 border-outline-variant font-body-md text-on-surface-variant hover:text-secondary transition-colors py-xs"
+                        href="#alcance">2. Alcance del Tratamiento</a>
+                </li>
+                <li>
+                    <a class="sidebar-link block pl-md border-l-2 border-outline-variant font-body-md text-on-surface-variant hover:text-secondary transition-colors py-xs"
+                        href="#base-legal">3. Base Legal (Consentimiento)</a>
+                </li>
+                <li>
+                    <a class="sidebar-link block pl-md border-l-2 border-outline-variant font-body-md text-on-surface-variant hover:text-secondary transition-colors py-xs"
+                        href="#seguridad">4. Medidas de Seguridad</a>
+                </li>
+                <li>
+                    <a class="sidebar-link block pl-md border-l-2 border-outline-variant font-body-md text-on-surface-variant hover:text-secondary transition-colors py-xs"
+                        href="#retencion">5. Retención y Cesión</a>
+                </li>
+                <li>
+                    <a class="sidebar-link block pl-md border-l-2 border-outline-variant font-body-md text-on-surface-variant hover:text-secondary transition-colors py-xs"
+                        href="#derechos">6. Derechos ARCO</a>
+                </li>
+                <li>
+                    <a class="sidebar-link block pl-md border-l-2 border-outline-variant font-body-md text-on-surface-variant hover:text-secondary transition-colors py-xs"
+                        href="#terceros">7. Plataformas de Terceros</a>
+                </li>
+            </ul>
+
+            <h2 class="font-label-sm text-label-sm uppercase tracking-widest text-outline mb-lg mt-xl">Términos de Uso
+                del Servicio</h2>
+            <ul class="space-y-md">
+                <li>
+                    <a class="sidebar-link block pl-md border-l-2 border-outline-variant font-body-md text-on-surface-variant hover:text-secondary transition-colors py-xs"
+                        href="#propiedad">8. Propiedad Intelectual</a>
+                </li>
+                <li>
+                    <a class="sidebar-link block pl-md border-l-2 border-outline-variant font-body-md text-on-surface-variant hover:text-secondary transition-colors py-xs"
+                        href="#obligaciones">9. Obligaciones del Usuario</a>
+                </li>
+                <li>
+                    <a class="sidebar-link block pl-md border-l-2 border-outline-variant font-body-md text-on-surface-variant hover:text-secondary transition-colors py-xs"
+                        href="#garantias">10. Exclusión de Garantías</a>
+                </li>
+                <li>
+                    <a class="sidebar-link block pl-md border-l-2 border-outline-variant font-body-md text-on-surface-variant hover:text-secondary transition-colors py-xs"
+                        href="#liability">11. Jurisdicción Aplicable</a>
+                </li>
+                <li>
+                    <a class="sidebar-link block pl-md border-l-2 border-outline-variant font-body-md text-on-surface-variant hover:text-secondary transition-colors py-xs"
+                        href="#modificaciones">12. Modificaciones al Acuerdo</a>
+                </li>
+            </ul>
+        </aside>
+        <!-- Content Area -->
+        <div class="flex-grow max-w-3xl">
+            <header class="mb-xl">
+                <span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Documentación Legal
+                    Oficial</span>
+                <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mt-sm mb-md text-primary">Aura DriveSync - Centro Legal y Políticas</h1>
+                
+                <!-- REQUIRED BY GOOGLE: APP PURPOSE -->
+                <div class="mt-4 p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+                    <h2 class="font-headline-md text-on-surface mb-2 font-bold">Propósito de la Aplicación</h2>
+                    <p class="font-body-lg text-on-surface-variant"><strong>Aura DriveSync</strong> es una aplicación de uso interno de la empresa Aura Ingeniería. Su propósito exclusivo es permitir a nuestros trabajadores de terreno acceder y descargar documentos técnicos, planos y manuales corporativos alojados en Google Drive directamente a sus dispositivos móviles, garantizando el acceso a la información sin conexión en zonas remotas de construcción.</p>
+                </div>
+                <p class="font-body-lg text-body-lg text-on-surface-variant">Última actualización: Julio de 2026. Este
+                    documento establece el acuerdo legal vinculante, compuesto por nuestras Políticas de Privacidad y
+                    nuestros Términos de Uso del Servicio, elaborado bajo los más altos estándares internacionales.</p>
+            </header>
+            <div class="space-y-xl">
+
+                <!-- PARTE 1: TÉRMINOS Y POLÍTICAS DE PRIVACIDAD -->
+                <div class="mb-12 border-b-4 border-secondary pb-4">
+                    <h2 class="font-headline-lg text-headline-md md:text-headline-lg text-primary font-bold">PARTE I:
+                        TÉRMINOS Y POLÍTICAS DE PRIVACIDAD</h2>
+                </div>
+
+                <section class="scroll-mt-32" id="responsable">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-lg">1. Identificación del
+                        Responsable</h3>
+                    <div class="font-body-lg text-body-lg text-on-surface-variant space-y-md leading-relaxed">
+                        <p><strong>Aura Ingeniería</strong> (en adelante, "El Responsable" o "La Empresa"), con
+                            domicilio comercial y legal en la República de Chile, es la entidad responsable del
+                            tratamiento, custodia y gestión técnica de los datos generados a través del uso de la
+                            aplicación móvil "Aura DriveSync" (en adelante, "La Aplicación").</p>
+                        <p>Al acceder, descargar, instalar o utilizar La Aplicación, el usuario (en adelante, "El
+                            Titular") manifiesta su consentimiento expreso, inequívoco, libre e informado, sujetándose a
+                            las presentes Políticas de Privacidad, estructuradas de conformidad con la Ley N° 19.628
+                            sobre Protección de la Vida Privada, sus futuras modificaciones adaptativas a estándares
+                            internacionales (incluido el Reglamento General de Protección de Datos de la Unión Europea -
+                            GDPR), y la normativa chilena vigente aplicable.</p>
+                    </div>
+                </section>
+                <hr class="border-outline-variant" />
+
+                <section class="scroll-mt-32" id="alcance">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-lg">2. Finalidad y Alcance del
+                        Tratamiento de Datos (Uso de APIs de Google)</h3>
+                    <div class="font-body-lg text-body-lg text-on-surface-variant space-y-md leading-relaxed">
+                        <p>En estricta observancia del <strong>Principio de Minimización de Datos</strong> y de la
+                            normativa de auditoría de ciberseguridad, Aura DriveSync solicita exclusivamente el nivel de
+                            acceso más restrictivo posible para su funcionamiento operativo. Se requiere autenticación
+                            delegada mediante el "Scope" (Permiso) restringido de Google:</p>
+                        <p class="p-sm bg-surface-container rounded font-mono text-sm overflow-x-auto text-on-surface">
+                            <code>https://www.googleapis.com/auth/drive.readonly</code></p>
+                        <ul class="list-disc pl-lg space-y-sm">
+                            <li><strong>Finalidad Exclusiva de Uso:</strong> Este permiso se habilita de forma exclusiva
+                                y excluyente para consultar, listar y descargar hacia el terminal físico del usuario los
+                                archivos que este autorice para su visualización en modo <i>offline</i> (sin conexión).
+                            </li>
+                            <li><strong>Garantía de Integridad (Solo Lectura):</strong> La plataforma carece totalmente
+                                de los permisos lógicos y técnicos para crear, editar, sobrescribir, compartir o
+                                eliminar los archivos originales alojados en los servidores en la nube del Titular.</li>
+                            <li><strong>Segmentación Operativa:</strong> El motor de sincronización de La Aplicación
+                                indexará de manera aislada únicamente los directorios seleccionados voluntariamente por
+                                el usuario, omitiendo cualquier otra información ajena a dicho segmento.</li>
+                        </ul>
+                    </div>
+                </section>
+                <hr class="border-outline-variant" />
+
+                <section class="scroll-mt-32" id="base-legal">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-lg">3. Base Legal (Consentimiento)
+                    </h3>
+                    <div class="font-body-lg text-body-lg text-on-surface-variant space-y-md leading-relaxed">
+                        <p>El tratamiento de los datos personales y archivos derivados del uso de la Aplicación se basa
+                            exclusivamente en el <strong>consentimiento explícito</strong> del Titular, otorgado a
+                            través del proceso de autorización OAuth de Google.</p>
+                        <p>El Titular reconoce que al presionar el botón de inicio de sesión o al otorgar permisos en la
+                            pasarela oficial de Google, está realizando una acción afirmativa clara que legaliza el
+                            tratamiento local de sus archivos bajo las condiciones de estricta confidencialidad
+                            descritas en esta política.</p>
+                    </div>
+                </section>
+                <hr class="border-outline-variant" />
+
+                <section class="scroll-mt-32" id="seguridad">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-lg">4. Medidas Tecnológicas de
+                        Seguridad y Confidencialidad</h3>
+                    <div class="font-body-lg text-body-lg text-on-surface-variant space-y-md leading-relaxed">
+                        <p>La arquitectura del sistema ha sido diseñada bajo el estándar <em>Privacy by Design</em>
+                            (Privacidad desde el Diseño) y <em>Privacy by Default</em> (Privacidad por Defecto):</p>
+                        <ul class="list-disc pl-lg space-y-sm">
+                            <li><strong>Canal Seguro de Archivos (Descarga Directa):</strong> La aplicación
+                                actúa como un cliente directo para la transferencia de archivos. Tanto los tokens criptográficos de sesión como el contenido de los archivos transitan bajo protocolos de transporte seguros (TLS/HTTPS) estrictamente entre
+                                el dispositivo móvil del usuario y la infraestructura de Google. Ningún servidor intermediario alojado por Aura Ingeniería intercepta, lee o almacena el contenido de sus documentos privados.</li>
+                            <li><strong>Cero Telemetría:</strong> Certificamos que la aplicación no recolecta metadatos
+                                analíticos, no rastrea geolocalización, no perfila rutinas de comportamiento de los
+                                usuarios, y carece de herramientas de seguimiento invisibles (trackers).</li>
+                            <li><strong>Protección del Almacenamiento Local (Sandbox):</strong> La data cacheada y
+                                sincronizada permanece encriptada y confinada en el sistema de almacenamiento privado
+                                (Sandbox) de la aplicación, resguardada de forma perimetral por las políticas de
+                                seguridad de aislamiento (Sandboxing) del Sistema Operativo de su dispositivo móvil.
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+                <hr class="border-outline-variant" />
+
+                <section class="scroll-mt-32" id="retencion">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-lg">5. Retención de Datos y Cero
+                        Cesión (Transferencia)</h3>
+                    <div class="font-body-lg text-body-lg text-on-surface-variant space-y-md leading-relaxed">
+                        <p><strong>Cero Cesión a Terceros:</strong> El Responsable está categóricamente imposibilitado e
+                            inhabilitado para compartir, ceder, transferir, o comercializar información personal o
+                            corporativa con entidades de terceros (Agencias de marketing, Data Brokers, ni entidades
+                            gubernamentales) bajo ninguna circunstancia, dado que los datos no abandonan el dispositivo
+                            del Titular.</p>
+                        <p><strong>Retención Temporal:</strong> Los archivos descargados permanecen en el dispositivo
+                            únicamente durante la vigencia de la sesión activa. La eliminación es gestionada y ejecutada
+                            directamente a nivel físico por el núcleo (kernel) del dispositivo.</p>
+                    </div>
+                </section>
+                <hr class="border-outline-variant" />
+
+                <section class="scroll-mt-32" id="derechos">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-lg">6. Ejercicio de Derechos del
+                        Titular (Derechos ARCO)</h3>
+                    <div class="font-body-lg text-body-lg text-on-surface-variant space-y-md leading-relaxed">
+                        <p>En total conformidad con los estándares internacionales y la Ley de Protección de Datos
+                            Personales, el Titular conserva el dominio absoluto y la titularidad sobre el ejercicio de
+                            sus Derechos de Acceso, Rectificación, Cancelación y Oposición (Derechos ARCO):</p>
+                        <ul class="list-disc pl-lg space-y-sm">
+                            <li><strong>Derecho de Cancelación / Supresión (Derecho al Olvido):</strong> Usted posee la
+                                capacidad técnica irrestricta de revocar el acceso concedido a la aplicación desde el
+                                Panel de Seguridad de su cuenta personal de Google en cualquier instante temporal.
+                                Igualmente, ejecutar la acción nativa de "Cerrar Sesión" en la Aplicación instruye la
+                                destrucción física e inmediata del token de autenticación.</li>
+                            <li><strong>Política Autónoma de Purgado:</strong> Al ejecutar el cierre de sesión, o al
+                                proceder con la desinstalación física del software del sistema operativo del terminal,
+                                este último purgará de forma irreversible y definitiva toda la memoria caché, los
+                                archivos locales descargados y las llaves criptográficas asociadas a Aura DriveSync.
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+                <hr class="border-outline-variant" />
+
+                <section class="scroll-mt-32" id="terceros">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-lg">7. Plataformas de Terceros y
+                        Protección Infantil</h3>
+                    <div class="font-body-lg text-body-lg text-on-surface-variant space-y-md leading-relaxed">
+                        <p><strong>Uso de Infraestructura de Terceros (Google, Vercel y Firebase):</strong> Aura DriveSync actúa como un puente de
+                            sincronización hacia la infraestructura de <strong>Google LLC</strong>. Adicionalmente, el sistema utiliza la plataforma <strong>Vercel</strong> exclusivamente como pasarela técnica para recibir alertas de cambios (webhooks) desde Drive, y <strong>Firebase Cloud Messaging</strong> para despachar notificaciones Push al dispositivo. Aura Ingeniería garantiza que estos servidores intermediarios procesan únicamente metadatos de sincronización (señales de alerta), careciendo por completo de los permisos y capacidades técnicas para interceptar, visualizar o almacenar el contenido de los archivos del usuario. Aura Ingeniería no controla ni asume responsabilidad sobre las políticas de retención o brechas de
+                            seguridad que puedan ocurrir dentro de los propios servidores de Google, Vercel o Firebase. El Titular está
+                            sujeto de forma paralela a las Políticas de Privacidad de dichas entidades externas.</p>
+                        <p><strong>Protección Infantil (COPPA / GDPR-K):</strong> Aura DriveSync es una herramienta de
+                            productividad corporativa B2B (Business to Business). El servicio no está dirigido a menores
+                            de edad, y al autenticarse, el Titular declara bajo juramento legal ser mayor de 18 años y
+                            poseer capacidad jurídica plena para aceptar estos términos.</p>
+                    </div>
+                </section>
+                <hr class="border-outline-variant" />
+
+                <!-- PARTE 2: TERMINOS DE USO DEL SERVICIO -->
+                <div class="mt-24 mb-12 border-b-4 border-secondary pb-4">
+                    <h2 class="font-headline-lg text-headline-md md:text-headline-lg text-primary font-bold">PARTE II:
+                        TÉRMINOS DE USO DEL SERVICIO</h2>
+                </div>
+
+                <section class="scroll-mt-32" id="propiedad">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-lg">7. Licencia de Software y
+                        Propiedad Intelectual</h3>
+                    <div class="font-body-lg text-body-lg text-on-surface-variant space-y-md leading-relaxed">
+                        <p>El uso de Aura DriveSync se rige mediante el otorgamiento de una <strong>licencia de software
+                                corporativa de carácter estrictamente limitado, no exclusiva, intransferible,
+                                sublicenciable y revocable</strong>, destinada exclusivamente para el uso interno
+                            previsto por La Empresa.</p>
+                        <ul class="list-disc pl-lg space-y-sm">
+                            <li><strong>Protección de Activos Intangibles:</strong> Todo el código fuente (Front-end y
+                                Back-end), algoritmos, diseño de interfaces gráficas (UI/UX), logotipos institucionales,
+                                paleta cromática, marcas comerciales y la arquitectura técnica subyacente son propiedad
+                                exclusiva, irrefutable e intelectual de Aura Ingeniería. El acceso a La Aplicación no
+                                transfiere al usuario ningún derecho de propiedad intelectual, industrial, ni
+                                expectativa de derecho sobre estos activos.</li>
+                            <li><strong>Prohibición de Ingeniería Inversa:</strong> Queda categórica y penalmente
+                                prohibido realizar ingeniería inversa, descompilar, modificar, bifurcar (fork),
+                                distribuir, sublicenciar, comercializar o intentar descifrar el código fuente, la
+                                ofuscación de la Aplicación, o los protocolos de red utilizados por la misma.</li>
+                        </ul>
+                    </div>
+                </section>
+                <hr class="border-outline-variant" />
+
+                <section class="scroll-mt-32" id="obligaciones">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-lg">8. Obligaciones y Conducta del
+                        Usuario</h3>
+                    <div class="font-body-lg text-body-lg text-on-surface-variant space-y-md leading-relaxed">
+                        <p>Al utilizar Aura DriveSync, el Titular se compromete ineludiblemente a:</p>
+                        <ul class="list-disc pl-lg space-y-sm">
+                            <li>Proveer, mantener y utilizar dispositivos seguros, manteniéndolos libres de
+                                <i>malware</i> o software modificado ("Jailbreak" o "Root") que comprometa la barrera de
+                                seguridad de los archivos descargados.</li>
+                            <li>No utilizar la plataforma para alojar, compartir o sincronizar material ilícito,
+                                prohibido, que infrinja derechos de autor de terceros o que vulnere la legislación penal
+                                de la República de Chile y normativas internacionales.</li>
+                            <li>No utilizar técnicas de interceptación de red (<i>Man in the Middle</i>), ni realizar
+                                ataques de denegación de servicio (DoS) a las infraestructuras integradas.</li>
+                        </ul>
+                        <p><strong>Suspensión y Bloqueo:</strong> Aura Ingeniería se reserva el derecho absoluto,
+                            unilateral e inapelable de bloquear, cancelar o suspender temporal o permanentemente el
+                            acceso a la Aplicación en caso de detectar un uso anómalo, malicioso o que infrinja
+                            gravemente las normativas aquí estipuladas.</p>
+                    </div>
+                </section>
+                <hr class="border-outline-variant" />
+
+                <section class="scroll-mt-32" id="garantias">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-lg">9. Exclusión de Garantías
+                        (Cláusula "AS IS")</h3>
+                    <div class="font-body-lg text-body-lg text-on-surface-variant space-y-md leading-relaxed">
+                        <p>La Aplicación y todos sus servicios asociados se proporcionan <strong>"TAL CUAL" ("AS
+                                IS")</strong> y <strong>"SEGÚN DISPONIBILIDAD" ("AS AVAILABLE")</strong>, sin garantía
+                            de ninguna clase, ya sea explícita, implícita o estatutaria.</p>
+                        <p>Aura Ingeniería no formula declaraciones ni ofrece garantías respecto a:</p>
+                        <ul class="list-disc pl-lg space-y-sm">
+                            <li>Que el uso de La Aplicación sea ininterrumpido, seguro, carente de errores u omisiones
+                                en el código.</li>
+                            <li>La compatibilidad perpetua de La Aplicación con futuras versiones de los sistemas
+                                operativos (Android / iOS) o con las futuras iteraciones de la API de Google Drive.</li>
+                            <li>La preservación exacta de todos los metadatos o atributos extendidos durante el proceso
+                                de sincronización local.</li>
+                        </ul>
+                    </div>
+                </section>
+                <hr class="border-outline-variant" />
+
+                <section class="scroll-mt-32" id="liability">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-lg">11. Limitación de
+                        Responsabilidad, Indemnización y Jurisdicción</h3>
+                    <div class="font-body-lg text-body-lg text-on-surface-variant space-y-md leading-relaxed">
+                        <p><strong>Limitación Exhaustiva:</strong> Dentro del marco máximo permitido por la normativa
+                            vigente, Aura Ingeniería, sus directores, empleados o afiliados, quedan eximidos de forma
+                            total e irrevocable de responsabilidades de índole civil, penal o administrativa ante
+                            eventos de pérdida de información, lucro cesante, pérdida de ingresos, interrupción de
+                            negocio, daños punitivos, incidentales o colaterales que sean consecuencia de:</p>
+                        <ul class="list-disc pl-lg space-y-sm">
+                            <li>El uso o imposibilidad de uso de La Aplicación.</li>
+                            <li>Fallas de <i>hardware</i>, corrupción de memoria o inestabilidad del sistema operativo
+                                del terminal del usuario.</li>
+                            <li>Robo, pérdida o vulneración física del dispositivo del Titular.</li>
+                            <li>Modificaciones en las políticas, disponibilidad, o interrupción de los servicios
+                                provistos por Google LLC.</li>
+                        </ul>
+                        <p><strong>Jurisdicción Aplicable:</strong> Toda controversia legal, arbitraje o divergencia
+                            derivada de la interpretación, validez, ejecución o terminación de las presentes
+                            disposiciones será sometida exclusivamente a la jurisdicción de los tribunales ordinarios de
+                            justicia competentes en el territorio de la <strong>República de Chile</strong>, rigiéndose
+                            bajo las leyes sustantivas de dicho país.</p>
+                    </div>
+                </section>
+                <hr class="border-outline-variant" />
+
+                <section class="scroll-mt-32" id="modificaciones">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-lg">12. Modificaciones al Acuerdo
+                        Legal</h3>
+                    <div class="font-body-lg text-body-lg text-on-surface-variant space-y-md leading-relaxed">
+                        <p>Aura Ingeniería se reserva el derecho unilateral e incondicional de actualizar, modificar o
+                            reemplazar el presente Acuerdo Legal en cualquier momento para reflejar cambios operativos,
+                            legales o regulatorios. Las actualizaciones entrarán en vigor de manera inmediata en el
+                            momento de su publicación en esta misma URL corporativa.</p>
+                        <p>El uso continuado de La Aplicación después de la publicación de dichas modificaciones
+                            constituirá un acto de aceptación legalmente vinculante de los nuevos términos por parte del
+                            Titular.</p>
+                    </div>
+                </section>
+
+                <div class="p-lg bg-surface-container-low border border-outline-variant rounded-xl mt-24">
+                    <div class="flex items-start gap-md">
+                        <span class="material-symbols-outlined text-secondary">info</span>
+                        <div>
+                            <p class="font-body-md text-on-surface font-bold">Oficial de Cumplimiento / Dudas Legales
+                            </p>
+                            <p class="font-body-md text-on-surface-variant mt-xs">Para ejercer cualquiera de sus
+                                derechos legales mencionados anteriormente, o si requiere mayores antecedentes sobre
+                                esta documentación vinculante, por favor póngase en contacto con el administrador del
+                                sistema enviando un correo electrónico directo a <a
+                                    class="text-secondary hover:underline font-bold"
+                                    href="mailto:desarrolloapp@aura.cl">desarrolloapp@aura.cl</a>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer
+        class="bg-surface dark:bg-surface w-full bottom-0 border-t border-outline-variant dark:border-outline-variant">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-xl max-w-[1440px] mx-auto gap-lg">
+            <div class="flex flex-col gap-xs items-center md:items-start">
+                <div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface">Aura
+                    Ingeniería DriveSync</div>
+                <div
+                    class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-surface-variant uppercase tracking-tighter">
+                    © 2026 Aura. Todos los derechos reservados.
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Simple ScrollSpy implementation for Sidebar
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.sidebar-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-100px 0px -20% 0px',
+                threshold: 0
+            };
+
+            let intersectingIds = new Set();
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        intersectingIds.add(entry.target.getAttribute('id'));
+                    } else {
+                        intersectingIds.delete(entry.target.getAttribute('id'));
+                    }
+                });
+
+                let activeId = null;
+                for (let section of sections) {
+                    if (intersectingIds.has(section.getAttribute('id'))) {
+                        activeId = section.getAttribute('id');
+                        break;
+                    }
+                }
+
+                if (activeId) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${activeId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
+</body>
+
+</html>

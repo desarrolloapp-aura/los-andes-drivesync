@@ -30,6 +30,7 @@ const iconMap: Record<string, string> = {
   'history': 'history',
   'cloud_off': 'cloud-off',
   'delete': 'delete',
+  'delete_outline': 'delete-outline',
   'settings': 'settings',
   'arrow_back': 'arrow-back',
   'chevron_right': 'chevron-right',

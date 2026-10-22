@@ -8,6 +8,10 @@ import { useColorScheme } from 'react-native';
 import { useSync } from '@/context/SyncContext';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import * as Sharing from 'expo-sharing';
+import * as IntentLauncher from 'expo-intent-launcher';
+import { Platform } from 'react-native';
+
 export default function FileDetailScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
@@ -15,7 +19,6 @@ export default function FileDetailScreen() {
   const scheme = colorScheme === 'dark' ? 'dark' : 'light';
   const colors = Colors[scheme];
 
-  const { deleteLocalFile } = useSync();
   const [textContent, setTextContent] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -54,22 +57,26 @@ export default function FileDetailScreen() {
     }
   }, [type, fullPath]);
 
-  const handleDelete = () => {
-    Alert.alert(
-      'Eliminar archivo',
-      `¿Borrar definitivamente "${name}" del almacenamiento local?`,
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        {
-          text: 'Borrar',
-          style: 'destructive',
-          onPress: async () => {
-            await deleteLocalFile(path);
-            router.back();
-          }
-        }
-      ]
-    );
+  const handleOpen = async () => {
+    try {
+      if (Platform.OS === 'android') {
+        const contentUri = await FileSystem.getContentUriAsync(fullPath);
+        await IntentLauncher.startActivityAsync('android.intent.action.VIEW', {
+          data: contentUri,
+          flags: 1,
+        });
+      } else {
+        await Sharing.shareAsync(fullPath);
+      }
+    } catch (e) {
+      console.log('Error opening file:', e);
+      // Fallback to standard share dialog if intent fails
+      try {
+        await Sharing.shareAsync(fullPath);
+      } catch (e2) {
+        Alert.alert('Error', 'No se pudo abrir el archivo.');
+      }
+    }
   };
 
   return (
@@ -79,11 +86,11 @@ export default function FileDetailScreen() {
         <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
           <CustomIcon name="arrow_back" size={24} color={colors.primary} />
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: colors.text }]} numberOfLines={1}>
+        <Text maxFontSizeMultiplier={1.4} style={[styles.headerTitle, { color: colors.text }]} numberOfLines={1}>
           Detalle de Archivo
         </Text>
-        <TouchableOpacity style={styles.deleteBtn} onPress={handleDelete}>
-          <CustomIcon name="delete" size={24} color={colors.error} />
+        <TouchableOpacity style={styles.deleteBtn} onPress={handleOpen}>
+          <CustomIcon name="download" size={24} color={colors.primary} />
         </TouchableOpacity>
       </View>
 
@@ -101,28 +108,28 @@ export default function FileDetailScreen() {
 
         {/* Metadata info */}
         <View style={styles.infoSection}>
-          <Text style={[styles.fileName, { color: colors.text }]}>{name}</Text>
+          <Text maxFontSizeMultiplier={1.4} style={[styles.fileName, { color: colors.text }]}>{name}</Text>
           
           <View style={[styles.metaRow, { borderBottomColor: colors.outline + '10' }]}>
-            <Text style={[styles.metaLabel, { color: colors.textSecondary }]}>Tamaño</Text>
-            <Text style={[styles.metaValue, { color: colors.text }]}>{formatSize(size)}</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.metaLabel, { color: colors.textSecondary }]}>Tamaño</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.metaValue, { color: colors.text }]}>{formatSize(size)}</Text>
           </View>
 
           <View style={[styles.metaRow, { borderBottomColor: colors.outline + '10' }]}>
-            <Text style={[styles.metaLabel, { color: colors.textSecondary }]}>Sincronizado</Text>
-            <Text style={[styles.metaValue, { color: colors.text }]}>{syncedAt}</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.metaLabel, { color: colors.textSecondary }]}>Sincronizado</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.metaValue, { color: colors.text }]}>{syncedAt}</Text>
           </View>
 
           <View style={[styles.metaRow, { borderBottomColor: colors.outline + '10' }]}>
-            <Text style={[styles.metaLabel, { color: colors.textSecondary }]}>Ubicación local</Text>
-            <Text style={[styles.metaValue, { color: colors.primary }]} numberOfLines={1}>
-              /DriveSync/{path}
+            <Text maxFontSizeMultiplier={1.4} style={[styles.metaLabel, { color: colors.textSecondary }]}>Ubicación local</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.metaValue, { color: colors.primary }]} numberOfLines={1}>
+              /Aura DriveSync/{path}
             </Text>
           </View>
 
           <View style={styles.offlineBadge}>
             <CustomIcon name="check" size={16} color={colors.secondary} />
-            <Text style={[styles.offlineBadgeText, { color: colors.secondary }]}>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.offlineBadgeText, { color: colors.secondary }]}>
               Disponible Offline (Guardado localmente)
             </Text>
           </View>
@@ -131,19 +138,19 @@ export default function FileDetailScreen() {
         {/* Text Content Display */}
         {type === 'txt' && (
           <View style={[styles.contentSection, { backgroundColor: colors.card, borderColor: colors.outline + '20' }]}>
-            <Text style={[styles.contentTitle, { color: colors.text }]}>Contenido del archivo:</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.contentTitle, { color: colors.text }]}>Contenido del archivo:</Text>
             {loading ? (
-              <Text style={{ color: colors.textSecondary }}>Cargando contenido...</Text>
+              <Text maxFontSizeMultiplier={1.4} style={{ color: colors.textSecondary }}>Cargando contenido...</Text>
             ) : (
-              <Text style={[styles.textContent, { color: colors.text }]}>{textContent}</Text>
+              <Text maxFontSizeMultiplier={1.4} style={[styles.textContent, { color: colors.text }]}>{textContent}</Text>
             )}
           </View>
         )}
 
         {type === 'pdf' && (
           <View style={[styles.contentSection, { backgroundColor: colors.card, borderColor: colors.outline + '20' }]}>
-            <Text style={[styles.contentTitle, { color: colors.text }]}>Detalles de Documento PDF:</Text>
-            <Text style={[styles.textContent, { color: colors.textSecondary }]}>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.contentTitle, { color: colors.text }]}>Detalles de Documento PDF:</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.textContent, { color: colors.textSecondary }]}>
               Este documento PDF se encuentra almacenado localmente en tu dispositivo. Puedes abrirlo con el visor de PDF nativo del teléfono haciendo clic en compartir o mediante la app de archivos.
             </Text>
           </View>
@@ -151,8 +158,8 @@ export default function FileDetailScreen() {
 
         {type === 'video' && (
           <View style={[styles.contentSection, { backgroundColor: colors.card, borderColor: colors.outline + '20' }]}>
-            <Text style={[styles.contentTitle, { color: colors.text }]}>Detalles de Video MP4:</Text>
-            <Text style={[styles.textContent, { color: colors.textSecondary }]}>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.contentTitle, { color: colors.text }]}>Detalles de Video MP4:</Text>
+            <Text maxFontSizeMultiplier={1.4} style={[styles.textContent, { color: colors.textSecondary }]}>
               Este archivo de video MP4 se encuentra descargado en local para reproducción multimedia offline.
             </Text>
           </View>
