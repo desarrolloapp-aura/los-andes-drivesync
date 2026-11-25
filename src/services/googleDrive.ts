@@ -1,4 +1,8 @@
 import { Alert } from 'react-native';
+import * as Crypto from 'expo-crypto';
+import messaging from '@react-native-firebase/messaging';
+
+const BACKEND = 'https://vercel-backend-delta-drab.vercel.app';
 
 export interface DriveFile {
   id: string;
@@ -85,25 +89,56 @@ export const fetchDriveSubfolders = async (accessToken: string, parentId: string
   }
 };
 
+const bytesToHex = (bytes: Uint8Array) =>
+  Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+
+const saveChannel = async (
+  accessToken: string,
+  channelId: string,
+  secret: string,
+  fcmToken: string,
+  folderId: string,
+  action?: 'delete'
+) => {
+  const response = await fetch(`${BACKEND}/api/register`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ channelId, secret, fcmToken, folderId, action }),
+  });
+  return response.ok;
+};
+
 export const registerWebhook = async (accessToken: string, folderId: string): Promise<boolean> => {
+  let channelId = '';
+  let secret = '';
+  let fcmToken = '';
+
   try {
-    console.log(`Obteniendo StartPageToken para la Unidad Compartida: ${folderId}`);
-    
+    fcmToken = await messaging().getToken();
+    if (!fcmToken) return false;
+
+    const idBytes = await Crypto.getRandomBytesAsync(16);
+    idBytes[6] = (idBytes[6] & 0x0f) | 0x40;
+    idBytes[8] = (idBytes[8] & 0x3f) | 0x80;
+    const idHex = bytesToHex(idBytes);
+    channelId = `${idHex.slice(0, 8)}-${idHex.slice(8, 12)}-${idHex.slice(12, 16)}-${idHex.slice(16, 20)}-${idHex.slice(20)}`;
+    secret = bytesToHex(await Crypto.getRandomBytesAsync(32));
+    const saved = await saveChannel(accessToken, channelId, secret, fcmToken, folderId);
+    if (!saved) return false;
+
     const tokenResponse = await fetch(`https://www.googleapis.com/drive/v3/changes/startPageToken?driveId=${folderId}&supportsAllDrives=true`, {
       headers: { Authorization: `Bearer ${accessToken}` }
     });
-    
     if (!tokenResponse.ok) {
-      const err = await tokenResponse.text();
-      console.error('Error startPageToken:', err);
+      await saveChannel(accessToken, channelId, secret, fcmToken, folderId, 'delete');
       return false;
     }
-    
+
     const { startPageToken } = await tokenResponse.json();
-
-    console.log(`Registrando webhook (changes.watch) con token ${startPageToken}`);
     const watchUrl = `https://www.googleapis.com/drive/v3/changes/watch?pageToken=${startPageToken}&driveId=${folderId}&includeItemsFromAllDrives=true&supportsAllDrives=true`;
-
     const response = await fetch(watchUrl, {
       method: 'POST',
       headers: {
@@ -111,21 +146,23 @@ export const registerWebhook = async (accessToken: string, folderId: string): Pr
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        id: `aura-sh-${folderId.substring(0,5)}-${Date.now().toString().slice(-6)}`,
+        id: channelId,
         type: 'web_hook',
-        address: 'https://vercel-backend-delta-drab.vercel.app/api/webhook'
+        address: `${BACKEND}/api/webhook`,
+        token: secret,
       })
     });
 
     if (!response.ok) {
-      const errorText = await response.text();
-      console.error('Error al registrar webhook:', errorText);
+      await saveChannel(accessToken, channelId, secret, fcmToken, folderId, 'delete');
       return false;
     }
-    
-    console.log(`Webhook registrado con éxito para Shared Drive: ${folderId}`);
+
     return true;
   } catch (error) {
+    if (channelId && secret && fcmToken) {
+      await saveChannel(accessToken, channelId, secret, fcmToken, folderId, 'delete').catch(() => {});
+    }
     console.error('Excepción al registrar webhook:', error);
     Alert.alert('Error inesperado', 'Verifica tu conexión a internet.');
     return false;

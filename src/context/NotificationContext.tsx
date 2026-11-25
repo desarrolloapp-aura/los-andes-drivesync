@@ -88,9 +88,8 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
         if (enabled) {
           console.log('Firebase messaging authorization status:', authStatus);
-          messaging().subscribeToTopic('driveSyncNotifications')
-            .then(() => console.log('Subscribed to topic driveSyncNotifications!'))
-            .catch((err) => console.log('Failed to subscribe:', err));
+          messaging().unsubscribeFromTopic('driveSyncNotifications')
+            .catch((err) => console.log('Failed to leave shared topic:', err));
         }
 
       } catch (e) {
