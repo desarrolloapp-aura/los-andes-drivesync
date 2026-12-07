@@ -42,6 +42,8 @@ GoogleService-Info.plist
 **/google-services.json
 **/GoogleService-Info.plist
 *.keystore
+*.jks
+keystore.properties
 local.properties
 serviceAccount*.json
 *-firebase-adminsdk-*.json
@@ -56,6 +58,7 @@ logcat.txt
 # paquetes compilados
 *.apk
 *.aab
+*mapping.txt
 
 # typescript
 *.tsbuildinfo

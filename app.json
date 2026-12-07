@@ -11,6 +11,7 @@
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "versionCode": 6,
       "package": "cl.aura.drivesync",
       "allowBackup": false,
       "googleServicesFile": "./google-services.json",
@@ -58,13 +59,17 @@
           "color": "#208AEF"
         }
       ],
+      "./plugins/withNotificationManifestFix.js",
+      "./plugins/withReleaseKeystore.js",
+      "./plugins/withEdgeToEdgeFix.js",
       [
         "expo-build-properties",
         {
           "android": {
             "minSdkVersion": 24,
-            "compileSdkVersion": 35,
-            "targetSdkVersion": 34
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 36,
+            "enableMinifyInReleaseBuilds": true
           }
         }
       ]

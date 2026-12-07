@@ -189,13 +189,13 @@ export default function WelcomeScreen() {
             Al continuar, aceptas nuestros{' '}
             <Text maxFontSizeMultiplier={1.4} 
               style={{ color: colors.primary }} 
-              onPress={() => Linking.openURL('https://aura-drivesync-legal.netlify.app/').catch(() => Alert.alert('Error', 'No se pudo abrir el enlace.'))}
+              onPress={() => Linking.openURL('https://drivesync.aura.cl/').catch(() => Alert.alert('Error', 'No se pudo abrir el enlace.'))}
             >
               Términos de Servicio
             </Text> y{' '}
             <Text maxFontSizeMultiplier={1.4} 
               style={{ color: colors.primary }} 
-              onPress={() => Linking.openURL('https://aura-drivesync-legal.netlify.app/').catch(() => Alert.alert('Error', 'No se pudo abrir el enlace.'))}
+              onPress={() => Linking.openURL('https://drivesync.aura.cl/').catch(() => Alert.alert('Error', 'No se pudo abrir el enlace.'))}
             >
               Privacidad
             </Text>.
@@ -209,13 +209,13 @@ export default function WelcomeScreen() {
           <Text maxFontSizeMultiplier={1.4} style={[styles.footerLink, { color: colors.textSecondary }]}>Ayuda</Text>
           <Text maxFontSizeMultiplier={1.4} 
             style={[styles.footerLink, { color: colors.textSecondary }]}
-            onPress={() => Linking.openURL('https://aura-drivesync-legal.netlify.app/').catch(() => {})}
+            onPress={() => Linking.openURL('https://drivesync.aura.cl/').catch(() => {})}
           >
             Privacidad
           </Text>
           <Text maxFontSizeMultiplier={1.4} 
             style={[styles.footerLink, { color: colors.textSecondary }]}
-            onPress={() => Linking.openURL('https://aura-drivesync-legal.netlify.app/').catch(() => {})}
+            onPress={() => Linking.openURL('https://drivesync.aura.cl/').catch(() => {})}
           >
             Términos
           </Text>
